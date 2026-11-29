@@ -49,3 +49,8 @@ Estas aclaraciones sustituyen cualquier indicación contradictoria de las seccio
 - No insistir en que el azar es mejor que el algoritmo.
 - No cambiar decisiones ni ampliar el alcance por iniciativa propia. Verificar el contexto antes de llamar “fallo” a una decisión deliberada. No reabrir cuestiones ya resueltas salvo que el propietario lo solicite.
 
+
+
+## Actualización del laboratorio — 29 de noviembre de 2026
+
+El Laboratorio IA debe permitir seleccionar siete métodos independientes (azar uniforme, frecuencia acumulada, frecuencia reciente, recencia ponderada, parejas y estructura, Bayes regularizado y Markov regularizado). Cada método genera dos combinaciones de seis números, con explicaciones separadas y contraste de aciertos para ambos boletos. La selección no mezcla métodos.
