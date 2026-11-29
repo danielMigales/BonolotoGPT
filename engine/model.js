@@ -1,5 +1,5 @@
 // BonolotoGPT: selección por parejas habituales en los últimos sorteos.
-export const MODEL_VERSION='4.0.0';
+export const MODEL_VERSION='5.0.0';
 export const PAIR_HISTORY_START='2026-01-01';
 const VALID_WINDOWS=[5,7,10,15,20,30,50],BACKTEST_LIMIT=5;
 const round=v=>Math.round(v*10000)/10000,hits=(a,b)=>a.filter(x=>b.includes(x)).length;
@@ -25,6 +25,22 @@ export const METHOD_DEFINITIONS = [
 ];
 function seededRandom(seed){let state=seed>>>0;return()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};}
 function randomTicket(seed){const random=seededRandom(seed),available=range(49).map(i=>i+1),out=[];while(out.length<6){const index=Math.floor(random()*available.length);out.push(available.splice(index,1)[0]);}return out.sort((a,b)=>a-b);}
+function weightedTicket(scores,random){const remaining=scores.slice(),out=[];while(out.length<6){const total=remaining.reduce((a,b)=>a+b,0);let pick=random()*total,index=remaining.length-1;for(let i=0;i<remaining.length;i++){pick-=remaining[i];if(pick<=0){index=i;break;}}out.push(index+1);remaining[index]=0;}return out.sort((a,b)=>a-b);}
+function pairStructure(history,window,seed){
+ const recent=history.slice(-window),parity=Array(7).fill(1),gap=Array(48).fill(1),pairs=new Map(),frequency=Array(49).fill(0);
+ for(const draw of recent){const ns=draw.numbers.slice().sort((a,b)=>a-b);for(const n of ns)frequency[n-1]++;parity[ns.filter(n=>n%2===0).length]++;for(let i=1;i<6;i++)gap[ns[i]-ns[i-1]-1]++;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const key=ns[i]+'-'+ns[j];pairs.set(key,(pairs.get(key)||0)+1);}}
+ const anchors=frequency.map((score,i)=>({number:i+1,score})).sort((a,b)=>b.score-a.score||a.number-b.number).slice(0,3).map(x=>x.number);
+ const pairWeights=Array(49).fill(1);
+ for(const draw of recent)for(const number of draw.numbers)pairWeights[number-1]+=1+draw.numbers.filter(x=>x!==number&&anchors.includes(x)).length/3;
+ const totalWeight=pairWeights.reduce((a,b)=>a+b,0),probabilities=pairWeights.map(x=>x/totalWeight);
+ const parityTotal=parity.reduce((a,b)=>a+b,0),gapTotal=gap.reduce((a,b)=>a+b,0);
+ const shape={parity:parity.map(x=>x/parityTotal),gap:gap.map(x=>x/gapTotal),pairs};
+ const rank=probabilities.map((score,i)=>({number:i+1,score})).sort((a,b)=>b.score-a.score||a.number-b.number);
+ const propose=(salt)=>{const random=seededRandom(salt);let winner=rank.slice(0,6).map(x=>x.number).sort((a,b)=>a-b),bestScore=-Infinity;const candidates=[winner,...range(48).map(()=>weightedTicket(probabilities,random))];for(const ns of candidates){let value=ns.reduce((sum,n)=>sum+Math.log(Math.max(probabilities[n-1],1e-12)),0)+.15*Math.log(shape.parity[ns.filter(n=>n%2===0).length]);for(let i=1;i<6;i++)value+=.06*Math.log(shape.gap[ns[i]-ns[i-1]-1]);for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)value+=.015*Math.log(1+(pairs.get(ns[i]+'-'+ns[j])||0));if(value>bestScore){bestScore=value;winner=ns;}}return winner;};
+ const first=propose(73471+seed*101),second=propose(98173+seed*313);
+ const reasons=numbers=>numbers.map(number=>{const selectedPairs=numbers.filter(other=>other!==number).map(other=>({numbers:[Math.min(number,other),Math.max(number,other)],count:pairs.get([number,other].sort((a,b)=>a-b).join('-'))||0})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count).slice(0,2);return {number,rank:rank.findIndex(x=>x.number===number)+1,score:round(probabilities[number-1]),selectedPairs};});
+ return {first,second,firstReasons:reasons(first),secondReasons:reasons(second),score1:round(first.reduce((sum,n)=>sum+probabilities[n-1],0)),score2:round(second.reduce((sum,n)=>sum+probabilities[n-1],0))};
+}
 function rankedTickets(scores){const ranked=scores.map((score,i)=>({number:i+1,score})).sort((a,b)=>b.score-a.score||a.number-b.number);return {first:ranked.slice(0,6).map(x=>x.number).sort((a,b)=>a-b),second:ranked.slice(6,12).map(x=>x.number).sort((a,b)=>a-b),ranked};}
 function regularizedMarkovScores(history){const baseline=6/49,prior=12,latest=new Set(history.at(-1)?.numbers||[]),presentTrials=Array(49).fill(0),presentSuccess=Array(49).fill(0),absentTrials=Array(49).fill(0),absentSuccess=Array(49).fill(0);for(let i=1;i<history.length;i++){const previous=new Set(history[i-1].numbers),current=new Set(history[i].numbers);for(let n=1;n<=49;n++){const k=n-1;if(previous.has(n)){presentTrials[k]++;if(current.has(n))presentSuccess[k]++;}else{absentTrials[k]++;if(current.has(n))absentSuccess[k]++;}}}return Array.from({length:49},(_,i)=>{const trials=latest.has(i+1)?presentTrials[i]:absentTrials[i],success=latest.has(i+1)?presentSuccess[i]:absentSuccess[i];return (success+prior*baseline)/(trials+prior);});}
 function rankingReasons(ranked,numbers,kind){const selected=new Set(numbers);return numbers.map(number=>{const item=ranked.find(x=>x.number===number);return {number,rank:ranked.findIndex(x=>x.number===number)+1,score:round(item?.score||0),detail:kind==='cumulative'?'Apariciones en el histórico: '+Math.round(item?.score||0)+'.':kind==='recent'?'Apariciones en los últimos siete sorteos: '+Math.round(item?.score||0)+'.':kind==='recency'?'Puntuación exponencial acumulada (semivida de 12 sorteos): '+Number(item?.score||0).toFixed(4)+'.':kind==='bayes'?'Frecuencia observada más prior uniforme de 20 observaciones: '+Math.round(item?.score||0)+'.':'Probabilidad de transición regularizada: '+Number(item?.score||0).toFixed(4)+'.'};});}
@@ -41,8 +57,7 @@ function buildMethodPredictions(history,window,seed,pairPrediction){
    firstReasons=combination1.map((number,i)=>({number,rank:i+1,score:null,detail:'Elegido mediante sorteo uniforme sin reemplazo.'}));
    secondReasons=combination2.map((number,i)=>({number,rank:i+1,score:null,detail:'Elegido mediante un segundo sorteo uniforme independiente.'}));
   }else if(method.id==='pairs'){
-   combination1=pairPrediction.numbers;combination2=pairPrediction.alternatives;score1=pairPrediction.score;score2=pairPrediction.alternativeScore;
-   firstReasons=explainSelection(recent,pairPrediction.pairs,combination1);secondReasons=explainSelection(recent,pairPrediction.pairs,combination2);
+   const pairModel=pairStructure(history,window,seed);combination1=pairModel.first;combination2=pairModel.second;score1=pairModel.score1;score2=pairModel.score2;firstReasons=pairModel.firstReasons;secondReasons=pairModel.secondReasons;
   }else{
    const ranked=rankedTickets(scores[method.id]);combination1=ranked.first;combination2=ranked.second;
    firstReasons=rankingReasons(ranked.ranked,combination1,method.id);secondReasons=rankingReasons(ranked.ranked,combination2,method.id);
