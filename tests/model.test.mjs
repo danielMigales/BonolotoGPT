@@ -39,7 +39,7 @@ test('El backtest entrena solo con los siete sorteos anteriores más recientes',
 test('Ventana mínima, fechas y estadísticas descriptivas',()=>{
  assert.equal(analyze(recentDraws.slice(0,7)).status,'insufficient');
  assert.throws(()=>analyze(recentDraws,{window:18}));
- assert.equal(nextDrawDate('2026-10-19'),'2026-10-20');assert.equal(MODEL_VERSION,'4.0.0');
+ assert.equal(nextDrawDate('2026-10-19'),'2026-10-20');assert.equal(MODEL_VERSION,'5.0.0');
  const p=patterns([{numbers:[1,2,3,4,5,6]},{numbers:[1,2,10,20,30,40]}]);
  assert.equal(p.frequency[0].count,2);assert.equal(p.pairs.find(x=>x.numbers.join('-')==='1-2').count,2);
 });
