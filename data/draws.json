@@ -3,9 +3,54 @@
   "startDate": "2026-01-01",
   "source": "SELAE",
   "importSource": "https://lotoideas.com/bonoloto-resultados-historicos-de-todos-los-sorteos/",
-  "checkedAt": "2026-11-25T20:52:32.761Z",
-  "latestDate": "2026-11-25",
+  "checkedAt": "2026-11-29T16:22:20.409Z",
+  "latestDate": "2026-11-28",
   "draws": [
+    {
+      "id": "BONO-20261128",
+      "date": "2026-11-28",
+      "numbers": [
+        5,
+        24,
+        28,
+        36,
+        38,
+        44
+      ],
+      "complementario": 4,
+      "reintegro": 6,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-28-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261127",
+      "date": "2026-11-27",
+      "numbers": [
+        3,
+        9,
+        12,
+        15,
+        39,
+        41
+      ],
+      "complementario": 35,
+      "reintegro": 6,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-27-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261126",
+      "date": "2026-11-26",
+      "numbers": [
+        13,
+        15,
+        16,
+        21,
+        37,
+        41
+      ],
+      "complementario": 24,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-26-de-noviembre-de-2026"
+    },
     {
       "id": "BONO-20261125",
       "date": "2026-11-25",
