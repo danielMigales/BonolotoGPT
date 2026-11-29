@@ -53,7 +53,7 @@ test('La portada no muestra el bote estimado ni el resumen de métricas',async()
 
 test('La predicción usa exclusivamente parejas habituales de los últimos siete sorteos',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
- assert.match(html,/La puntuación suma las frecuencias históricas de las 15 parejas posibles/);
+ assert.match(html,/La puntuación suma las frecuencias de las 15 parejas posibles de cada combinación dentro de los últimos 7 sorteos disponibles/);
  assert.match(html,/exclusivamente los últimos 7 sorteos disponibles/);
  assert.match(html,/comparte como máximo tres números con la primera/);
  assert.match(html,/id="recent-repetitions-card"/);
