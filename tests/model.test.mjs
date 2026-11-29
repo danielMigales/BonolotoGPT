@@ -6,7 +6,7 @@ function draws(count=8){const out=[];let date=new Date('2026-09-01T12:00:00Z');f
 const recentDraws=draws();
 const report=analyze([{date:'2025-12-31',numbers:[40,41,42,43,44,45]},...recentDraws]);
 test('El único método suma las frecuencias de parejas desde 2026',()=>{
- assert.deepEqual(report.methods,['Parejas habituales']);assert.equal(report.version,'4.0.0');
+ assert.deepEqual(report.methods,['Azar uniforme','Frecuencia acumulada','Frecuencia reciente','Recencia ponderada','Parejas y estructura','Bayes regularizado','Markov regularizado']);assert.equal(report.version,'4.0.0');assert.equal(report.forecast.methodPredictions.length,7);assert.equal(report.methodMetrics.length,7);assert.ok(report.forecast.methodPredictions.every(method=>method.combination1.length===6&&method.combination2.length===6&&new Set(method.combination1).size===6&&new Set(method.combination2).size===6));assert.ok(report.rows.every(row=>row.expertHits.length===7&&row.expertSecondHits.length===7));
  assert.equal(report.objective.predictionStrategy,'highest-sum-of-pair-frequencies');
  assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.alternatives.length,6);
  assert.equal(report.forecast.selectionReasons.length,6);assert.equal(report.forecast.alternativeSelectionReasons.length,6);
