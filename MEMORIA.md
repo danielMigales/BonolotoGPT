@@ -8,7 +8,7 @@ BonolotoGPT es una aplicación independiente para consultar el histórico oficia
 Cada sorteo se almacena como fecha, identificador oficial, URL oficial y los seis números principales. No se guardan campos auxiliares en el archivo normalizado. La interfaz, las estadísticas, las predicciones, las métricas y el seguimiento utilizan exclusivamente esos seis números.
 
 ## Modelo
-- Versión del motor: 4.0.0.
+- Versión del motor: 5.0.0.
 - La aplicación genera y evalúa dos combinaciones de seis números, con un máximo de tres números compartidos.
 - Universo: números del 1 al 49; seis números distintos por combinación.
 - La interfaz muestra los cinco sorteos más recientes y permite consultar el histórico.
