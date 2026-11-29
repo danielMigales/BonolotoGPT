@@ -23,3 +23,11 @@ Motor, interfaz, datos generados, pruebas y workflows comparten ahora un único 
 - La primera combinación maximiza la suma de las frecuencias de sus 15 parejas.
 - La segunda aplica el mismo criterio y comparte como máximo tres números con la primera.
 - Se actualizan motor, pruebas, interfaz, construcción y documentación. No se modifican workflows ni el histórico.
+
+
+## 29 de noviembre de 2026 — Selector de siete métodos
+
+- Se recuperan los siete métodos históricos como alternativas independientes del Laboratorio IA.
+- Cada método debe generar dos combinaciones de seis números y exponer explicaciones propias para ambas.
+- El contraste de aciertos debe comparar las dos combinaciones de los siete métodos sobre las mismas fechas.
+- El selector no debe mezclar métodos ni modificar los datos de sorteos.
