@@ -9,7 +9,7 @@ Evaluar dos combinaciones de seis números distintos del 1 al 49, utilizando exc
 - **Frecuencia acumulada:** recuento por número en el histórico desde el 1 de enero de 2026; dos grupos consecutivos del ranking.
 - **Frecuencia reciente:** recuento en los últimos siete sorteos; dos grupos consecutivos del ranking.
 - **Recencia ponderada:** suma exponencial de apariciones con semivida de 12 sorteos.
-- **Parejas y estructura:** suma de las 15 frecuencias de pareja dentro de los últimos siete sorteos; la segunda combinación admite como máximo tres números compartidos.
+- **Parejas y estructura:** coapariciones de parejas en los últimos siete sorteos, distribución par/impar y distancias entre números; genera dos propuestas independientes con la misma función estructural.
 - **Bayes regularizado:** recuento con prior uniforme de 20 observaciones por número; su orden puede coincidir con el recuento acumulado por la naturaleza del suavizado.
 - **Markov regularizado:** tasa de transición condicionada a la presencia o ausencia en el sorteo anterior, con prior de fuerza 12.
 
