@@ -6,7 +6,7 @@ test('El Laboratorio IA está disponible y presenta dos combinaciones experiment
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/id="view-ai"[^>]*>Laboratorio IA/);
  assert.match(html,/id="ai-view"/);
- assert.ok(html.includes('report.forecast.numbers.map'));
+ assert.ok(html.includes('method.combination1.map'));assert.ok(html.includes('method.combination2.map'));
  assert.ok(html.includes('function renderAi(report)'));
  assert.match(html,/Se necesitan al menos 8 sorteos oficiales/);
  assert.match(html,/id="ai-sync-status" class="ai-sync-status" role="status" hidden/);
@@ -17,7 +17,7 @@ test('El Laboratorio IA está disponible y presenta dos combinaciones experiment
 test('La propuesta explica la selección y contrasta el sorteo anterior',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/Combinación 1/);assert.match(html,/Combinación 2/);
- assert.match(html,/Justificación de las dos combinaciones/);
+ assert.match(html,/Justificación de la combinación 1/);assert.match(html,/Justificación de la combinación 2/);
  assert.match(html,/selectedPairs/);
  assert.match(html,/ai-forecast-result/);
 });
