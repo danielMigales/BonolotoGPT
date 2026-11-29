@@ -51,12 +51,14 @@ test('La portada no muestra el bote estimado ni el resumen de métricas',async()
  assert.match(html,/<section class="stats" aria-label="Resumen del archivo" hidden>/);
 });
 
-test('La predicción usa exclusivamente parejas habituales de los últimos siete sorteos',async()=>{
+test('El laboratorio permite seleccionar siete métodos, explica ambos boletos y contrasta sus aciertos',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
- assert.match(html,/La puntuación suma las frecuencias de las 15 parejas posibles de cada combinación dentro de los últimos 7 sorteos disponibles/);
- assert.match(html,/exclusivamente los últimos 7 sorteos disponibles/);
- assert.match(html,/comparte como máximo tres números con la primera/);
+ for(const id of ['uniform','cumulative','recent','recency','pairs','bayes','markov'])assert.ok(html.includes('option value="'+id+'"'));
+ assert.match(html,/id="ai-method-select"/);
+ assert.match(html,/method\.description/);
+ assert.match(html,/Combinación 1 prevista/);
+ assert.match(html,/Combinación 2 prevista/);
+ assert.match(html,/methodMetrics/);
+ assert.match(html,/ai-forecast-result/);
  assert.match(html,/id="recent-repetitions-card"/);
- assert.match(html,/Recuento de los últimos/);
- assert.doesNotMatch(html,/El único criterio que ordena los números es la recencia ponderada/);
 });
