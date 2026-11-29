@@ -18,7 +18,7 @@ El Laboratorio IA permite seleccionar entre siete métodos independientes. Cada 
 2. **Frecuencia acumulada:** orden por apariciones en el histórico disponible desde el 1 de enero del año en curso; la segunda combinación usa los seis siguientes del ranking.
 3. **Frecuencia reciente:** orden por apariciones en los últimos siete sorteos; la segunda combinación usa los seis siguientes.
 4. **Recencia ponderada:** suma exponencial de apariciones con semivida de 12 sorteos.
-5. **Parejas y estructura:** suma las frecuencias de las 15 parejas posibles en los últimos siete sorteos; la segunda combinación maximiza el mismo criterio con un máximo de tres números compartidos.
+5. **Parejas y estructura:** combina las coapariciones de parejas de los últimos siete sorteos con la distribución par/impar y las distancias entre números; genera dos propuestas independientes con la misma función estructural.
 6. **Bayes regularizado:** suaviza los recuentos con un prior uniforme de 20 observaciones por número. Al ordenar por la media posterior, puede coincidir en ranking con la frecuencia acumulada.
 7. **Markov regularizado:** estima la transición de cada número condicionada a su presencia o ausencia en el sorteo anterior, con prior de fuerza 12.
 
