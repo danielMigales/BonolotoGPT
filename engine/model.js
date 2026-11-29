@@ -19,7 +19,7 @@ export const METHOD_DEFINITIONS = [
  {id:'cumulative',name:'Frecuencia acumulada',description:'Ordena los números por el número de apariciones en todo el histórico disponible desde el 1 de enero del año en curso. La primera combinación toma los seis primeros y la segunda los seis siguientes.'},
  {id:'recent',name:'Frecuencia reciente',description:'Ordena los números por sus apariciones en los últimos siete sorteos. La primera combinación toma los seis primeros y la segunda los seis siguientes.'},
  {id:'recency',name:'Recencia ponderada',description:'Suma las apariciones de todo el histórico aplicando una semivida de 12 sorteos: las apariciones recientes pesan más y el peso se reduce exponencialmente con la antigüedad.'},
- {id:'pairs',name:'Parejas y estructura',description:'Suma las frecuencias de las 15 parejas posibles dentro de los últimos siete sorteos. La primera maximiza la puntuación y la segunda maximiza la misma puntuación compartiendo como máximo tres números con la primera.'},
+ {id:'pairs',name:'Parejas y estructura',description:'Suma señales de coaparición de parejas dentro de los últimos siete sorteos y las combina con la distribución par/impar y las distancias entre números. Genera dos propuestas separadas optimizando esa misma función estructural.'},
  {id:'bayes',name:'Bayes regularizado',description:'Suaviza la frecuencia acumulada con un prior uniforme de 20 observaciones por número para evitar que muestras pequeñas dominen el ranking.'},
  {id:'markov',name:'Markov regularizado',description:'Estima la frecuencia de transición de cada número condicionada a si apareció o no en el sorteo anterior, con un prior uniforme de fuerza 12.'}
 ];
