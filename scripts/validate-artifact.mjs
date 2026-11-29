@@ -46,7 +46,10 @@ if (sourceArchive.draws.length > 7) {
   assert.ok(Number.isFinite(fixedReport.audit.deltaVsRandom));
   assert.ok(Number.isFinite(fixedReport.metrics.recent100.threePlusRate));
   assert.ok(Array.isArray(fixedReport.forecast.recentSignals));
-  assert.deepEqual(fixedReport.methods, ["Azar uniforme", "Frecuencia acumulada", "Frecuencia reciente", "Recencia ponderada", "Parejas y estructura", "Bayes regularizado", "Markov regularizado"]);\n  assert.equal(fixedReport.forecast.methodPredictions.length, 7);\n  assert.equal(fixedReport.methodMetrics.length, 7);\n  assert.ok(fixedReport.forecast.methodPredictions.every(method => method.combination1.length === 6 && method.combination2.length === 6));
+  assert.deepEqual(fixedReport.methods, ["Azar uniforme", "Frecuencia acumulada", "Frecuencia reciente", "Recencia ponderada", "Parejas y estructura", "Bayes regularizado", "Markov regularizado"]);
+  assert.equal(fixedReport.forecast.methodPredictions.length, 7);
+  assert.equal(fixedReport.methodMetrics.length, 7);
+  assert.ok(fixedReport.forecast.methodPredictions.every(method => method.combination1.length === 6 && method.combination2.length === 6));
   assert.equal(fixedReport.objective.pairHistoryStart, "2026-01-01");
   assert.equal(fixedReport.forecast.sharedNumbers <= 3, true);
   assert.equal(fixedReport.forecast.pairHistoryStart, "2026-01-01");
