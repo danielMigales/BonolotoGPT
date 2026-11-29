@@ -36,3 +36,12 @@ El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 pare
 - **Respeto al alcance:** no modificar algoritmo, parámetros, fuentes, periodo de datos, flujo de actualización ni plataforma por iniciativa propia. No reabrir decisiones ya tomadas. Antes de sugerir cambios, comprobar el contexto y distinguir entre una decisión deliberada y un defecto real.
 - **Registro de continuidad:** estas decisiones son la referencia para futuras sesiones y prevalecen frente a notas antiguas o contradictorias del repositorio.
 
+
+
+## DECISIÓN DEL PROPIETARIO — 29-11-2026: LABORATORIO DE SIETE MÉTODOS
+
+- El Laboratorio IA debe ofrecer un selector para alternar entre siete métodos independientes: Azar uniforme, Frecuencia acumulada, Frecuencia reciente, Recencia ponderada, Parejas y estructura, Bayes regularizado y Markov regularizado.
+- Cada método genera dos combinaciones de seis números.
+- Al cambiar de método deben cambiar también las dos combinaciones, sus explicaciones y el contraste de aciertos.
+- La evaluación debe presentar ambas combinaciones con la misma importancia y comparar los siete métodos sobre las mismas fechas.
+- Esta decisión amplía expresamente el alcance del laboratorio y sustituye para su interfaz la limitación anterior a un único método. No autoriza cambios en los datos, el procedimiento manual de actualización ni la publicación automática.

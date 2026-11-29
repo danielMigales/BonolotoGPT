@@ -6,7 +6,7 @@ test('El Laboratorio IA está disponible y presenta dos combinaciones experiment
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/id="view-ai"[^>]*>Laboratorio IA/);
  assert.match(html,/id="ai-view"/);
- assert.ok(html.includes('report.forecast.numbers.map'));
+ assert.ok(html.includes('method.combination1.map'));assert.ok(html.includes('method.combination2.map'));
  assert.ok(html.includes('function renderAi(report)'));
  assert.match(html,/Se necesitan al menos 8 sorteos oficiales/);
  assert.match(html,/id="ai-sync-status" class="ai-sync-status" role="status" hidden/);
@@ -17,7 +17,7 @@ test('El Laboratorio IA está disponible y presenta dos combinaciones experiment
 test('La propuesta explica la selección y contrasta el sorteo anterior',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/Combinación 1/);assert.match(html,/Combinación 2/);
- assert.match(html,/Justificación de las dos combinaciones/);
+ assert.match(html,/Justificación de la combinación 1/);assert.match(html,/Justificación de la combinación 2/);
  assert.match(html,/selectedPairs/);
  assert.match(html,/ai-forecast-result/);
 });
@@ -51,12 +51,14 @@ test('La portada no muestra el bote estimado ni el resumen de métricas',async()
  assert.match(html,/<section class="stats" aria-label="Resumen del archivo" hidden>/);
 });
 
-test('La predicción usa exclusivamente parejas habituales de los últimos siete sorteos',async()=>{
+test('El laboratorio permite seleccionar siete métodos, explica ambos boletos y contrasta sus aciertos',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
- assert.match(html,/La puntuación suma las frecuencias de las 15 parejas posibles de cada combinación dentro de los últimos 7 sorteos disponibles/);
- assert.match(html,/exclusivamente los últimos 7 sorteos disponibles/);
- assert.match(html,/comparte como máximo tres números con la primera/);
+ for(const id of ['uniform','cumulative','recent','recency','pairs','bayes','markov'])assert.ok(html.includes('option value="'+id+'"'));
+ assert.match(html,/id="ai-method-select"/);
+ assert.match(html,/method\.description/);
+ assert.match(html,/Combinación 1 prevista/);
+ assert.match(html,/Combinación 2 prevista/);
+ assert.match(html,/methodMetrics/);
+ assert.match(html,/ai-forecast-result/);
  assert.match(html,/id="recent-repetitions-card"/);
- assert.match(html,/Recuento de los últimos/);
- assert.doesNotMatch(html,/El único criterio que ordena los números es la recencia ponderada/);
 });

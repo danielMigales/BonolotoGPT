@@ -6,7 +6,7 @@ function draws(count=8){const out=[];let date=new Date('2026-09-01T12:00:00Z');f
 const recentDraws=draws();
 const report=analyze([{date:'2025-12-31',numbers:[40,41,42,43,44,45]},...recentDraws]);
 test('El único método suma las frecuencias de parejas desde 2026',()=>{
- assert.deepEqual(report.methods,['Parejas habituales']);assert.equal(report.version,'4.0.0');
+ assert.deepEqual(report.methods,['Azar uniforme','Frecuencia acumulada','Frecuencia reciente','Recencia ponderada','Parejas y estructura','Bayes regularizado','Markov regularizado']);assert.equal(report.version,'5.0.0');assert.equal(report.forecast.methodPredictions.length,7);assert.equal(report.methodMetrics.length,7);assert.ok(report.forecast.methodPredictions.every(method=>method.combination1.length===6&&method.combination2.length===6&&new Set(method.combination1).size===6&&new Set(method.combination2).size===6));assert.ok(report.rows.every(row=>row.expertHits.length===7&&row.expertSecondHits.length===7));
  assert.equal(report.objective.predictionStrategy,'highest-sum-of-pair-frequencies');
  assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.alternatives.length,6);
  assert.equal(report.forecast.selectionReasons.length,6);assert.equal(report.forecast.alternativeSelectionReasons.length,6);
@@ -39,7 +39,7 @@ test('El backtest entrena solo con los siete sorteos anteriores más recientes',
 test('Ventana mínima, fechas y estadísticas descriptivas',()=>{
  assert.equal(analyze(recentDraws.slice(0,7)).status,'insufficient');
  assert.throws(()=>analyze(recentDraws,{window:18}));
- assert.equal(nextDrawDate('2026-10-19'),'2026-10-20');assert.equal(MODEL_VERSION,'4.0.0');
+ assert.equal(nextDrawDate('2026-10-19'),'2026-10-20');assert.equal(MODEL_VERSION,'5.0.0');
  const p=patterns([{numbers:[1,2,3,4,5,6]},{numbers:[1,2,10,20,30,40]}]);
  assert.equal(p.frequency[0].count,2);assert.equal(p.pairs.find(x=>x.numbers.join('-')==='1-2').count,2);
 });
