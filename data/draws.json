@@ -3,9 +3,129 @@
   "startDate": "2026-01-01",
   "source": "SELAE",
   "importSource": "https://lotoideas.com/bonoloto-resultados-historicos-de-todos-los-sorteos/",
-  "checkedAt": "2026-11-29T16:22:20.409Z",
-  "latestDate": "2026-11-28",
+  "checkedAt": "2026-12-07T00:00:00.000Z",
+  "latestDate": "2026-12-06",
   "draws": [
+    {
+      "id": "BONO-20261206",
+      "date": "2026-12-06",
+      "numbers": [
+        22,
+        28,
+        32,
+        33,
+        40,
+        43
+      ],
+      "complementario": 25,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-06-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261205",
+      "date": "2026-12-05",
+      "numbers": [
+        3,
+        8,
+        17,
+        31,
+        42,
+        44
+      ],
+      "complementario": 27,
+      "reintegro": 8,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-05-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261204",
+      "date": "2026-12-04",
+      "numbers": [
+        8,
+        16,
+        24,
+        25,
+        30,
+        35
+      ],
+      "complementario": 27,
+      "reintegro": 8,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-04-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261203",
+      "date": "2026-12-03",
+      "numbers": [
+        3,
+        13,
+        15,
+        18,
+        45,
+        46
+      ],
+      "complementario": 24,
+      "reintegro": 5,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-03-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261202",
+      "date": "2026-12-02",
+      "numbers": [
+        22,
+        25,
+        33,
+        36,
+        39,
+        49
+      ],
+      "complementario": 9,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-02-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261201",
+      "date": "2026-12-01",
+      "numbers": [
+        5,
+        12,
+        16,
+        20,
+        29,
+        47
+      ],
+      "complementario": 24,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-01-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261130",
+      "date": "2026-11-30",
+      "numbers": [
+        4,
+        19,
+        22,
+        32,
+        35,
+        45
+      ],
+      "complementario": 24,
+      "reintegro": 8,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-30-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261129",
+      "date": "2026-11-29",
+      "numbers": [
+        5,
+        14,
+        41,
+        45,
+        46,
+        49
+      ],
+      "complementario": 13,
+      "reintegro": 3,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-29-de-noviembre-de-2026"
+    },
     {
       "id": "BONO-20261128",
       "date": "2026-11-28",
