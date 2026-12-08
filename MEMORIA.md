@@ -62,3 +62,10 @@ El Laboratorio IA debe permitir seleccionar siete métodos independientes (azar 
 - El workflow programado activa el modo `BONOLOTO_SELAE_ONLY=1`: consulta resultados oficiales de SELAE, no recurre a fuentes auxiliares y conserva el histórico si SELAE no confirma una fecha.
 - El histórico del proyecto sigue siendo el tramo desde el 1 de enero de 2026. La actualización detecta huecos en ese calendario, mantiene resultados manuales y evita duplicados.
 - Si hay novedades, se ejecutan pruebas, build y publicación de GitHub Pages; si no hay cambios, no se crea commit ni se publica de nuevo.
+
+
+## Decisión del propietario — 8 de diciembre de 2026: revisión del laboratorio
+
+- Eliminar «Azar uniforme» del selector y del motor de métodos.
+- Limitar «Frecuencia acumulada» a los últimos 30 sorteos.
+- Forzar mayor variedad entre las dos propuestas de «Parejas y estructura»: máximo dos números compartidos y diferencias en paridad/distancias.
