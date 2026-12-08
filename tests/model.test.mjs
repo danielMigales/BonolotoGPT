@@ -59,6 +59,7 @@ test('Parejas y estructura genera dos propuestas realmente distintas',()=>{
  const method=report.forecast.methodPredictions.find(x=>x.id==='pairs');
  assert.ok(method);
  assert.ok(method.sharedNumbers<=2);
+ assert.notEqual(method.combination1.filter(n=>n%2===0).length,method.combination2.filter(n=>n%2===0).length);
  assert.notDeepEqual(method.combination1,method.combination2);
  assert.equal(new Set(method.combination1).size,6);
  assert.equal(new Set(method.combination2).size,6);
