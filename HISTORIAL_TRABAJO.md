@@ -39,3 +39,10 @@ Motor, interfaz, datos generados, pruebas y workflows comparten ahora un único 
 - El proceso automático busca huecos desde el 1 de enero de 2026 y consulta SELAE en modo estricto, sin fuentes auxiliares.
 - Los sorteos manuales se conservan; los resultados nuevos se validan, se incorporan sin duplicados y, si cambian los datos, se ejecutan pruebas, construcción y publicación.
 - Los cambios de código y documentación no activan por sí mismos la actualización ni la publicación automática: los eventos `push` y `pull_request` solo validan.
+
+
+## 8 de diciembre de 2026 — Revisión del laboratorio
+
+- Se retira «Azar uniforme» de los métodos disponibles.
+- «Frecuencia acumulada» pasa a calcularse sobre los últimos 30 sorteos, no sobre todo el histórico.
+- «Parejas y estructura» genera dos combinaciones con máximo dos números compartidos y diversidad explícita de estructura.
