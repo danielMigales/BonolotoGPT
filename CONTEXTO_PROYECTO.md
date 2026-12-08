@@ -27,13 +27,13 @@ El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 pare
 > Esta sección prevalece sobre cualquier texto anterior de este documento que la contradiga. No reabrir estas decisiones ni presentar como novedades tareas ya realizadas.
 
 - **Carga de resultados recientes:** la descarga automática desde SELAE falla repetidamente. Cuando SELAE no está disponible, el propietario facilita los resultados y se introducen manualmente. Esos resultados se consideran válidos y fiables; no se deben etiquetar como falsos ni cuestionar por el mero hecho de ser una entrada manual.
-- **Actualización automática:** no funciona de forma fiable y no debe darse por operativa ni proponerse como si ya resolviera la actualización. El flujo manual facilitado por el propietario es el procedimiento práctico vigente.
+- **Actualización automática (decisión nueva del propietario, 08-12-2026):** queda autorizada una ejecución diaria a las 00:00 de `Europe/Madrid`. Debe consultar SELAE, localizar e incorporar sorteos faltantes sin duplicar ni sobrescribir entradas manuales. La ejecución programada usa modo estricto: si SELAE no confirma un resultado, falla sin recurrir a fuentes alternativas.
 - **Modelo activo (actualizado el 24-11-2026):** parejas habituales. Se cuentan las frecuencias de las 15 parejas de cada combinación usando todos los sorteos desde el 1 de enero de 2026, sin ponderar antigüedad. La primera maximiza la suma; la segunda maximiza la misma suma con un máximo de tres números compartidos. Esta decisión sustituye la recencia ponderada y su semivida 8.
 - **Periodo de datos relevante:** desde el **1 de enero del año en curso**. El histórico desde 1988 no es un objetivo del proyecto y no debe imponerse ni presentarse como requisito.
 - **Tolerancia a errores del histórico:** un fallo o discrepancia del histórico no debe bloquear la carga de la página web. La web debe poder cargar aunque el histórico o un artefacto de análisis tenga errores.
 - **APK Android:** prueba descartada; no se actualiza correctamente. No es una línea activa de desarrollo ni debe proponerse como entregable vigente.
 - **Comunicación sobre resultados:** no repetir como argumento de trabajo que «el azar es mejor que el algoritmo». El propietario no quiere que esa afirmación se use para desviar o descalificar el trabajo realizado.
-- **Respeto al alcance:** no modificar algoritmo, parámetros, fuentes, periodo de datos, flujo de actualización ni plataforma por iniciativa propia. No reabrir decisiones ya tomadas. Antes de sugerir cambios, comprobar el contexto y distinguir entre una decisión deliberada y un defecto real.
+- **Respeto al alcance:** no modificar algoritmo, parámetros, periodo de datos ni plataforma por iniciativa propia. El propietario ha autorizado expresamente la programación diaria descrita en la decisión del 08-12-2026; no debe interpretarse la nota anterior de noviembre como una prohibición vigente de esa automatización.
 - **Registro de continuidad:** estas decisiones son la referencia para futuras sesiones y prevalecen frente a notas antiguas o contradictorias del repositorio.
 
 
@@ -45,3 +45,12 @@ El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 pare
 - Al cambiar de método deben cambiar también las dos combinaciones, sus explicaciones y el contraste de aciertos.
 - La evaluación debe presentar ambas combinaciones con la misma importancia y comparar los siete métodos sobre las mismas fechas.
 - Esta decisión amplía expresamente el alcance del laboratorio y sustituye para su interfaz la limitación anterior a un único método. No autoriza cambios en los datos, el procedimiento manual de actualización ni la publicación automática.
+
+
+## DECISIÓN DEL PROPIETARIO — 08-12-2026: ACTUALIZACIÓN DIARIA
+
+- Ejecutar la comprobación todos los días a las 00:00, hora peninsular (`Europe/Madrid`), contemplando horario de verano e invierno.
+- Consultar SELAE como fuente oficial. El modo programado no acepta resultados de fuentes auxiliares: si SELAE no devuelve un resultado verificable, la ejecución debe fallar y conservar el histórico anterior.
+- Detectar todas las fechas de sorteo que falten, incorporarlas sin duplicados y conservar los sorteos introducidos manualmente.
+- Tras una actualización con cambios, ejecutar pruebas, reconstruir la web, guardar los datos y publicar GitHub Pages. Si no hay novedades, no crear un commit ni republicar.
+- La actualización manual existente se conserva.
