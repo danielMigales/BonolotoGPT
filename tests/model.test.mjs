@@ -49,9 +49,11 @@ test('La auditoría mantiene la evaluación de las dos combinaciones',()=>{
 });
 
 test('Frecuencia acumulada usa solo los últimos 30 sorteos, no todo el histórico',()=>{
- const longDraws=draws(40),longReport=analyze(longDraws),method=longReport.forecast.methodPredictions.find(x=>x.id==='cumulative');
+ const longDraws=draws(40),longReport=analyze(longDraws),shortReport=analyze(longDraws.slice(-30)),method=longReport.forecast.methodPredictions.find(x=>x.id==='cumulative'),shortMethod=shortReport.forecast.methodPredictions.find(x=>x.id==='cumulative');
  assert.equal(FREQUENCY_WINDOW,30);
  assert.ok(method.firstReasons.every(x=>x.detail.includes('últimos 30 sorteos')));
+ assert.deepEqual(method.combination1,shortMethod.combination1);
+ assert.deepEqual(method.combination2,shortMethod.combination2);
 });
 test('Parejas y estructura genera dos propuestas realmente distintas',()=>{
  const method=report.forecast.methodPredictions.find(x=>x.id==='pairs');
