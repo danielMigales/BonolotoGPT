@@ -44,6 +44,6 @@ Requiere Node.js 22+ y Python 3.12+. Ejecuta `python scripts/update_data.py`, `n
 
 Repositorio: https://github.com/danielMigales/BonolotoGPT
 
-GitHub Actions ejecuta las pruebas, construye la aplicación y publica `public/` en GitHub Pages. La actualización automática del histórico depende de que la descarga y validación de los resultados finalice correctamente.
+GitHub Actions comprueba cada día a las 00:00 (hora peninsular) los sorteos faltantes en SELAE. Si hay resultados oficiales nuevos, los valida, ejecuta las pruebas, construye `public/` y publica GitHub Pages. Si SELAE no confirma un resultado, conserva el histórico y marca la ejecución como fallida. También se mantiene la actualización manual.
 
 Nunca se inventan resultados ni se rellenan datos ausentes con ejemplos.
