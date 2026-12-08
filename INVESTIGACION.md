@@ -1,15 +1,14 @@
 # Investigación estadística — BonolotoGPT
-Revisión: 24 de noviembre de 2026. Modelo del laboratorio: siete métodos seleccionables.
+Revisión: 24 de noviembre de 2026. Modelo del laboratorio: seis métodos seleccionables.
 
 ## Objetivo
 Evaluar dos combinaciones de seis números distintos del 1 al 49, utilizando exclusivamente los seis números principales de cada sorteo.
 
 ## Métodos disponibles
-- **Azar uniforme:** dos combinaciones aleatorias sin reemplazo.
-- **Frecuencia acumulada:** recuento por número en el histórico desde el 1 de enero de 2026; dos grupos consecutivos del ranking.
+- **Frecuencia acumulada:** recuento por número en los últimos 30 sorteos; dos grupos consecutivos del ranking.
 - **Frecuencia reciente:** recuento en los últimos siete sorteos; dos grupos consecutivos del ranking.
 - **Recencia ponderada:** suma exponencial de apariciones con semivida de 12 sorteos.
-- **Parejas y estructura:** coapariciones de parejas en los últimos siete sorteos, distribución par/impar y distancias entre números; genera dos propuestas independientes con la misma función estructural.
+- **Parejas y estructura:** coapariciones de parejas en los últimos siete sorteos, distribución par/impar y distancias entre números; genera dos propuestas con máximo dos números compartidos y estructuras distintas.
 - **Bayes regularizado:** recuento con prior uniforme de 20 observaciones por número; su orden puede coincidir con el recuento acumulado por la naturaleza del suavizado.
 - **Markov regularizado:** tasa de transición condicionada a la presencia o ausencia en el sorteo anterior, con prior de fuerza 12.
 
