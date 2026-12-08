@@ -2,7 +2,7 @@
 
 ## Fuente y archivo
 
-El importador `scripts/update_data.py` intenta obtener los resultados de SELAE. Valida los seis números principales y guarda en `data/draws.json` únicamente identificador, fecha, seis números y enlace a la página de resultados de SELAE. Si SELAE bloquea la petición o no ofrece el dato, puede recurrir a fuentes auxiliares para recuperar la combinación.
+El importador `scripts/update_data.py` intenta obtener los resultados de SELAE. Valida los seis números principales y guarda en `data/draws.json` identificador, fecha, seis números y enlace a la página de resultados de SELAE. En la actualización automática diaria se activa `BONOLOTO_SELAE_ONLY=1`: si SELAE bloquea la petición o no ofrece el dato, el proceso falla y conserva el histórico, sin recurrir a fuentes auxiliares. El modo manual/local no estricto mantiene los mecanismos auxiliares existentes.
 
 El campo `source` es el enlace de la página oficial de resultados correspondiente a la fecha; no es una prueba de que la combinación se haya descargado o contrastado individualmente con SELAE. El campo `importSource` documenta la fuente usada para la importación masiva y/o para complementar fechas recientes. La comparación de frecuencias con estadísticas oficiales de SELAE es un control agregado del tramo histórico, no una certificación individual de todos los sorteos. Los campos auxiliares nunca se usan en los cálculos del modelo.
 
