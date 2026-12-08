@@ -54,3 +54,11 @@ Estas aclaraciones sustituyen cualquier indicación contradictoria de las seccio
 ## Actualización del laboratorio — 29 de noviembre de 2026
 
 El Laboratorio IA debe permitir seleccionar siete métodos independientes (azar uniforme, frecuencia acumulada, frecuencia reciente, recencia ponderada, parejas y estructura, Bayes regularizado y Markov regularizado). Cada método genera dos combinaciones de seis números, con explicaciones separadas y contraste de aciertos para ambos boletos. La selección no mezcla métodos.
+
+
+## Decisión del propietario — 8 de diciembre de 2026: actualización programada
+
+- BonolotoGPT debe comprobar diariamente los sorteos faltantes a las 00:00 de `Europe/Madrid`, ajustándose a los cambios CET/CEST.
+- El workflow programado activa el modo `BONOLOTO_SELAE_ONLY=1`: consulta resultados oficiales de SELAE, no recurre a fuentes auxiliares y conserva el histórico si SELAE no confirma una fecha.
+- El histórico del proyecto sigue siendo el tramo desde el 1 de enero de 2026. La actualización detecta huecos en ese calendario, mantiene resultados manuales y evita duplicados.
+- Si hay novedades, se ejecutan pruebas, build y publicación de GitHub Pages; si no hay cambios, no se crea commit ni se publica de nuevo.
