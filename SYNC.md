@@ -20,7 +20,7 @@ La actualización falla si no puede recuperar las fechas requeridas, si los núm
 
 ## Calendario
 
-Bonoloto tiene sorteos todos los días de la semana, incluidos los domingos. El importador comprueba la cobertura diaria desde el **1 de enero de 2026** hasta la última fecha prevista que ya debería tener resultado. Los resultados se consultan después de las 23:00, hora de Madrid; antes de esa hora se considera que el resultado del día actual aún puede no estar disponible. Si el histórico ya alcanza la última fecha prevista, el proceso no necesita volver a descargarla.
+Bonoloto tiene sorteos todos los días de la semana, incluidos los domingos. El importador comprueba la cobertura diaria desde el **1 de enero de 2026** hasta la última fecha prevista que ya debería tener resultado. La ejecución automática se programa a las 00:00, hora de Madrid; el importador consulta hasta el último sorteo que ya debería estar publicado y detecta fechas faltantes. Si el histórico ya alcanza la última fecha prevista, el proceso no necesita volver a descargarla.
 
 ## Almacenamiento y publicación
 
@@ -28,4 +28,4 @@ Los datos históricos, el informe del laboratorio y el seguimiento prospectivo s
 
 ## Publicación
 
-GitHub Actions descarga y valida el histórico, ejecuta las pruebas, construye los archivos y publica `public/`. La publicación no se considera confirmada hasta que el workflow termina correctamente. La programación del workflow comprueba los horarios correspondientes a las 23:00 de Madrid (21:00 UTC durante el horario de verano y 22:00 UTC durante el horario de invierno). Una ejecución correcta de GitHub Actions es necesaria para confirmar cada actualización.
+GitHub Actions ejecuta la actualización cada día a las 00:00 de `Europe/Madrid`. Como los cron de Actions usan UTC, se configuran disparos a las 22:00 y 23:00 UTC y un control horario descarta el que no corresponda a medianoche local. El modo programado consulta SELAE de forma estricta y no usa fuentes auxiliares; si SELAE no confirma los datos, se conserva el histórico y la ejecución falla. Cuando hay sorteos nuevos, ejecuta `npm test`, construye `public/`, guarda el histórico y publica GitHub Pages. Si no hay cambios, no genera commit ni despliegue. La publicación solo se considera confirmada cuando el workflow termina correctamente.
