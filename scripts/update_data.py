@@ -475,12 +475,13 @@ def main():
     validate_official_frequency_counts(draws)
     total_frequency_match = False if selae_only else validate_official_total_frequencies(draws)
 
+    checked_at = previous.get('checkedAt') if selae_only and not missing else dt.datetime.now(dt.timezone.utc).isoformat()
     doc = {
         'schemaVersion': 1,
         'startDate': str(START),
         'source': 'SELAE',
         'importSource': import_source,
-        'checkedAt': dt.datetime.now(dt.timezone.utc).isoformat(),
+        'checkedAt': checked_at,
         'latestDate': draws[0]['date'],
         'historyValidation': ('daily-selae-results-verified' if selae_only else ('official-frequency-match' if total_frequency_match else 'frequency-discrepancy-with-selae')),
         'draws': draws,
