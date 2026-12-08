@@ -31,3 +31,11 @@ Motor, interfaz, datos generados, pruebas y workflows comparten ahora un único 
 - Cada método debe generar dos combinaciones de seis números y exponer explicaciones propias para ambas.
 - El contraste de aciertos debe comparar las dos combinaciones de los siete métodos sobre las mismas fechas.
 - El selector no debe mezclar métodos ni modificar los datos de sorteos.
+
+
+## 8 de diciembre de 2026 — Actualización diaria autorizada
+
+- Se programa el workflow de actualización a las 00:00 hora peninsular, con doble cron UTC y comprobación de `Europe/Madrid` para el cambio de hora.
+- El proceso automático busca huecos desde el 1 de enero de 2026 y consulta SELAE en modo estricto, sin fuentes auxiliares.
+- Los sorteos manuales se conservan; los resultados nuevos se validan, se incorporan sin duplicados y, si cambian los datos, se ejecutan pruebas, construcción y publicación.
+- Los cambios de código y documentación no activan por sí mismos la actualización ni la publicación automática: los eventos `push` y `pull_request` solo validan.
