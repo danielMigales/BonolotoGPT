@@ -1,6 +1,6 @@
 # CONTEXTO DEL PROYECTO — BonolotoGPT
 
-**Última actualización:** 16-11-2026  
+**Última actualización:** 08-12-2026  
 **Repositorio:** https://github.com/danielMigales/BonolotoGPT  
 **Web:** https://danielmigales.github.io/BonolotoGPT/
 
@@ -44,7 +44,7 @@ El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 pare
 - Cada método genera dos combinaciones de seis números.
 - Al cambiar de método deben cambiar también las dos combinaciones, sus explicaciones y el contraste de aciertos.
 - La evaluación debe presentar ambas combinaciones con la misma importancia y comparar los siete métodos sobre las mismas fechas.
-- Esta decisión amplía expresamente el alcance del laboratorio y sustituye para su interfaz la limitación anterior a un único método. No autoriza cambios en los datos, el procedimiento manual de actualización ni la publicación automática.
+- Esta decisión amplía expresamente el alcance del laboratorio y sustituye para su interfaz la limitación anterior a un único método. Las decisiones posteriores del propietario, en particular la del 08-12-2026, prevalecen para la actualización diaria y su publicación asociada.
 
 
 ## DECISIÓN DEL PROPIETARIO — 08-12-2026: ACTUALIZACIÓN DIARIA
