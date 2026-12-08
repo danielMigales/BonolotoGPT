@@ -23,6 +23,186 @@
       "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-07-de-diciembre-de-2026"
     },
     {
+      "id": "BONO-20261206",
+      "date": "2026-12-06",
+      "numbers": [
+        22,
+        28,
+        32,
+        33,
+        40,
+        43
+      ],
+      "complementario": 25,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-06-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261205",
+      "date": "2026-12-05",
+      "numbers": [
+        3,
+        8,
+        17,
+        31,
+        42,
+        44
+      ],
+      "complementario": 27,
+      "reintegro": 8,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-05-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261204",
+      "date": "2026-12-04",
+      "numbers": [
+        8,
+        16,
+        24,
+        25,
+        30,
+        35
+      ],
+      "complementario": 27,
+      "reintegro": 8,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-04-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261203",
+      "date": "2026-12-03",
+      "numbers": [
+        3,
+        13,
+        15,
+        18,
+        45,
+        46
+      ],
+      "complementario": 24,
+      "reintegro": 5,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-03-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261202",
+      "date": "2026-12-02",
+      "numbers": [
+        22,
+        25,
+        33,
+        36,
+        39,
+        49
+      ],
+      "complementario": 9,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-02-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261201",
+      "date": "2026-12-01",
+      "numbers": [
+        5,
+        12,
+        16,
+        20,
+        29,
+        47
+      ],
+      "complementario": 24,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-01-de-diciembre-de-2026"
+    },
+    {
+      "id": "BONO-20261130",
+      "date": "2026-11-30",
+      "numbers": [
+        4,
+        19,
+        22,
+        32,
+        35,
+        45
+      ],
+      "complementario": 24,
+      "reintegro": 8,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-30-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261129",
+      "date": "2026-11-29",
+      "numbers": [
+        5,
+        14,
+        41,
+        45,
+        46,
+        49
+      ],
+      "complementario": 13,
+      "reintegro": 3,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-29-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261128",
+      "date": "2026-11-28",
+      "numbers": [
+        5,
+        24,
+        28,
+        36,
+        38,
+        44
+      ],
+      "complementario": 4,
+      "reintegro": 6,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-28-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261127",
+      "date": "2026-11-27",
+      "numbers": [
+        3,
+        9,
+        12,
+        15,
+        39,
+        41
+      ],
+      "complementario": 35,
+      "reintegro": 6,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-27-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261126",
+      "date": "2026-11-26",
+      "numbers": [
+        13,
+        15,
+        16,
+        21,
+        37,
+        41
+      ],
+      "complementario": 24,
+      "reintegro": 0,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-26-de-noviembre-de-2026"
+    },
+    {
+      "id": "BONO-20261125",
+      "date": "2026-11-25",
+      "numbers": [
+        1,
+        2,
+        13,
+        35,
+        39,
+        41
+      ],
+      "complementario": 46,
+      "reintegro": 0,
+      "source": "user-provided"
+    },
+    {
       "id": "BONO-20261124",
       "date": "2026-11-24",
       "numbers": [
@@ -35,7 +215,7 @@
       ],
       "complementario": 27,
       "reintegro": 4,
-      "source": "user-provided"
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-24-de-noviembre-de-2026"
     },
     {
       "id": "BONO-20261123",
@@ -50,7 +230,7 @@
       ],
       "complementario": 7,
       "reintegro": 4,
-      "source": "user-provided"
+      "source": "https://www.loteriasyapuestas.es/f/loterias/documentos/Bonoloto/Notas%20de%20prensa/NOTA_DE_PRENSA_BONOLOTO_23_11_26.pdf"
     },
     {
       "id": "BONO-20261122",
