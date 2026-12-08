@@ -51,9 +51,10 @@ test('La portada no muestra el bote estimado ni el resumen de métricas',async()
  assert.match(html,/<section class="stats" aria-label="Resumen del archivo" hidden>/);
 });
 
-test('El laboratorio permite seleccionar siete métodos, explica ambos boletos y contrasta sus aciertos',async()=>{
+test('El laboratorio permite seleccionar seis métodos vigentes, explica ambos boletos y contrasta sus aciertos',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
- for(const id of ['uniform','cumulative','recent','recency','pairs','bayes','markov'])assert.ok(html.includes('option value="'+id+'"'));
+ for(const id of ['cumulative','recent','recency','pairs','bayes','markov'])assert.ok(html.includes('option value="'+id+'"'));
+ assert.doesNotMatch(html,/option value="uniform"/);
  assert.match(html,/id="ai-method-select"/);
  assert.match(html,/method\.description/);
  assert.match(html,/Combinación 1 prevista/);
