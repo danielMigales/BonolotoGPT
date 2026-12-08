@@ -1,5 +1,5 @@
 # Memoria técnica — BonolotoGPT
-Última revisión: 19 de octubre de 2026.
+Última revisión: 8 de diciembre de 2026.
 
 ## Propósito
 BonolotoGPT es una aplicación independiente para consultar el histórico oficial de Bonoloto y analizar combinaciones de seis números. La fuente de resultados es SELAE. No se inventan resultados y no se garantiza capacidad predictiva.
