@@ -54,3 +54,10 @@ El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 pare
 - Detectar todas las fechas de sorteo que falten, incorporarlas sin duplicados y conservar los sorteos introducidos manualmente.
 - Tras una actualización con cambios, ejecutar pruebas, reconstruir la web, guardar los datos y publicar GitHub Pages. Si no hay novedades, no crear un commit ni republicar.
 - La actualización manual existente se conserva.
+
+
+## DECISIÓN DEL PROPIETARIO — 08-12-2026: REVISIÓN DEL LABORATORIO
+
+- Retirar el método «Azar uniforme» del selector y del cálculo de métodos.
+- «Frecuencia acumulada» deja de usar todo el histórico: se limita a una ventana móvil de los últimos 30 sorteos.
+- «Parejas y estructura» debe generar dos combinaciones claramente diferenciadas; la segunda compartirá como máximo dos números con la primera y favorecerá una estructura par/impar y unas distancias distintas.
