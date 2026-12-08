@@ -1,6 +1,6 @@
 # Historial de trabajo — BonolotoGPT
 
-Última revisión: 16 de noviembre de 2026.
+Última revisión: 8 de diciembre de 2026.
 
 ## Decisiones vigentes
 
