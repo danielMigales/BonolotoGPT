@@ -5,6 +5,7 @@ import io
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import html
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -362,6 +363,7 @@ def write_json_atomic(path, doc):
 
 
 def main():
+    selae_only = os.environ.get('BONOLOTO_SELAE_ONLY') == '1'
     now = dt.datetime.now(MADRID)
     today = now.date()
     path = ROOT / 'data/draws.json'
@@ -389,6 +391,12 @@ def main():
     history_incomplete = not merged or min(merged) > START.isoformat() or len(merged) < expected_archive_count(end)
 
     import_source = previous.get('importSource') or progress_import_source
+    if selae_only and (history_incomplete or len(missing) > 3):
+        raise RuntimeError(
+            f'El histórico necesita una recuperación masiva ({len(missing)} fechas recientes o archivo incompleto). '
+            'La ejecución automática está limitada a SELAE y no usará fuentes auxiliares.'
+        )
+
     if history_incomplete or len(missing) > 3:
         print(f'Histórico incompleto ({len(merged)}/{expected_archive_count(end)} sorteos) o faltan {len(missing)} fechas recientes: descargando los dos CSV históricos.', flush=True)
         try:
@@ -432,8 +440,11 @@ def main():
                 merged[day] = fetch_day(day)
                 print(f'{day}: resultado obtenido desde SELAE', flush=True)
             except Exception as selae_error:
-                # SELAE bloquea algunas IP de GitHub Actions; el CSV masivo ya ha
-                # aportado el histórico y esta página pública cubre solo fechas recientes.
+                if selae_only:
+                    raise RuntimeError(
+                        f'SELAE no ha permitido verificar el sorteo {day}; no se usarán fuentes alternativas.'
+                    ) from selae_error
+                # En ejecuciones manuales no estrictas se conserva el mecanismo auxiliar existente.
                 merged[day] = fetch_recent_history(day)
                 import_source = f'{import_source or BULK_SOURCE_PAGE}; complemento reciente: {RECENT_HISTORY_URL}'
                 print(f'{day}: recuperado desde histórico alternativo tras fallo SELAE ({selae_error})', flush=True)
