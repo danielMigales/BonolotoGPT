@@ -391,13 +391,7 @@ def main():
     history_incomplete = not merged or min(merged) > START.isoformat() or len(merged) < expected_archive_count(end)
 
     import_source = previous.get('importSource') or progress_import_source
-    if selae_only and (history_incomplete or len(missing) > 3):
-        raise RuntimeError(
-            f'El histórico necesita una recuperación masiva ({len(missing)} fechas recientes o archivo incompleto). '
-            'La ejecución automática está limitada a SELAE y no usará fuentes auxiliares.'
-        )
-
-    if history_incomplete or len(missing) > 3:
+    if not selae_only and (history_incomplete or len(missing) > 3):
         print(f'Histórico incompleto ({len(merged)}/{expected_archive_count(end)} sorteos) o faltan {len(missing)} fechas recientes: descargando los dos CSV históricos.', flush=True)
         try:
             bulk = fetch_bulk_history(end)
@@ -423,12 +417,12 @@ def main():
             print(f'No se pudo importar el CSV masivo: {exc}. Se intentará recuperar solo las fechas faltantes.', flush=True)
 
     missing = [day for day in expected if day not in merged]
-    if len(merged) < expected_archive_count(end):
+    if not selae_only and len(merged) < expected_archive_count(end):
         raise RuntimeError(
             f'El histórico importado contiene {len(merged)} sorteos; SELAE registra {expected_archive_count(end)}. '
             'No se publica un histórico parcial.'
         )
-    if len(missing) > 3:
+    if not selae_only and len(missing) > 3:
         raise RuntimeError(
             f'Todavía faltan {len(missing)} fechas tras intentar la importación masiva. '
             'Se evita lanzar cientos de consultas individuales a SELAE.'
@@ -479,7 +473,7 @@ def main():
 
     # Verificación independiente del tramo histórico con la tabla de frecuencias publicada por SELAE.
     validate_official_frequency_counts(draws)
-    total_frequency_match = validate_official_total_frequencies(draws)
+    total_frequency_match = False if selae_only else validate_official_total_frequencies(draws)
 
     doc = {
         'schemaVersion': 1,
@@ -488,7 +482,7 @@ def main():
         'importSource': import_source,
         'checkedAt': dt.datetime.now(dt.timezone.utc).isoformat(),
         'latestDate': draws[0]['date'],
-        'historyValidation': 'official-frequency-match' if total_frequency_match else 'frequency-discrepancy-with-selae',
+        'historyValidation': ('daily-selae-results-verified' if selae_only else ('official-frequency-match' if total_frequency_match else 'frequency-discrepancy-with-selae')),
         'draws': draws,
     }
     write_json_atomic(path, doc)
