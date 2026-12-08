@@ -6,7 +6,7 @@ Aplicación web en español para consultar los últimos sorteos de Bonoloto y el
 
 - Consulta de los últimos resultados y del histórico por fechas.
 - Complementario y reintegro cuando constan en el resultado.
-- Laboratorio experimental con dos combinaciones de seis números: los seis primeros del ranking y los seis siguientes.
+- Laboratorio experimental con seis métodos independientes; cada método genera dos combinaciones diferenciadas de seis números.
 - Backtesting cronológico descriptivo y auditoría frente a una referencia aleatoria teórica.
 - Actualización y validación del histórico con fuentes de SELAE.
 
