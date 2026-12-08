@@ -3,9 +3,24 @@
   "startDate": "2026-01-01",
   "source": "SELAE",
   "importSource": "https://lotoideas.com/bonoloto-resultados-historicos-de-todos-los-sorteos/",
-  "checkedAt": "2026-12-07T00:00:00.000Z",
-  "latestDate": "2026-12-06",
+  "checkedAt": "2026-12-08T00:00:00.000Z",
+  "latestDate": "2026-12-07",
   "draws": [
+    {
+      "id": "BONO-20261207",
+      "date": "2026-12-07",
+      "numbers": [
+        3,
+        24,
+        25,
+        37,
+        39,
+        40
+      ],
+      "complementario": 49,
+      "reintegro": 8,
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-07-de-diciembre-de-2026"
+    },
     {
       "id": "BONO-20261206",
       "date": "2026-12-06",
