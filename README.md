@@ -12,17 +12,16 @@ Aplicación web en español para consultar los últimos sorteos de Bonoloto y el
 
 ## Métodos del laboratorio
 
-El Laboratorio IA permite seleccionar entre siete métodos independientes. Cada método genera dos combinaciones de seis números y muestra una explicación específica de los criterios aplicados a cada una:
+El Laboratorio IA permite seleccionar entre seis métodos independientes. Cada método genera dos combinaciones de seis números y muestra una explicación específica de los criterios aplicados a cada una:
 
-1. **Azar uniforme:** dos selecciones aleatorias sin reemplazo, con la misma probabilidad inicial para los 49 números.
-2. **Frecuencia acumulada:** orden por apariciones en el histórico disponible desde el 1 de enero del año en curso; la segunda combinación usa los seis siguientes del ranking.
-3. **Frecuencia reciente:** orden por apariciones en los últimos siete sorteos; la segunda combinación usa los seis siguientes.
-4. **Recencia ponderada:** suma exponencial de apariciones con semivida de 12 sorteos.
-5. **Parejas y estructura:** combina las coapariciones de parejas de los últimos siete sorteos con la distribución par/impar y las distancias entre números; genera dos propuestas independientes con la misma función estructural.
-6. **Bayes regularizado:** suaviza los recuentos con un prior uniforme de 20 observaciones por número. Al ordenar por la media posterior, puede coincidir en ranking con la frecuencia acumulada.
-7. **Markov regularizado:** estima la transición de cada número condicionada a su presencia o ausencia en el sorteo anterior, con prior de fuerza 12.
+1. **Frecuencia acumulada:** apariciones en una ventana móvil de los últimos 30 sorteos; la primera combinación toma los seis primeros y la segunda los seis siguientes.
+2. **Frecuencia reciente:** apariciones en los últimos siete sorteos; la segunda combinación usa los seis siguientes.
+3. **Recencia ponderada:** suma exponencial de apariciones con semivida de 12 sorteos.
+4. **Parejas y estructura:** combina coapariciones de parejas de los últimos siete sorteos con la distribución par/impar y las distancias. Las dos propuestas comparten como máximo dos números y buscan estructuras diferentes.
+5. **Bayes regularizado:** suaviza los recuentos con un prior uniforme de 20 observaciones por número.
+6. **Markov regularizado:** estima la transición de cada número condicionada a su presencia o ausencia en el sorteo anterior, con prior de fuerza 12.
 
-El selector cambia las combinaciones, las explicaciones y el contraste de aciertos. La evaluación retrospectiva compara ambos boletos de los siete métodos sobre las mismas cinco predicciones cronológicas más recientes disponibles.
+El método «Azar uniforme» se ha retirado. El selector cambia las combinaciones, las explicaciones y el contraste de aciertos. La evaluación retrospectiva compara ambos boletos de los seis métodos sobre las mismas cinco predicciones cronológicas más recientes disponibles.
 
 El backtest es cronológico: cada predicción usa únicamente los 7 sorteos anteriores más recientes al que evalúa. Por el coste de la búsqueda exhaustiva, el informe público evalúa las cinco predicciones cronológicas más recientes disponibles. Sus resultados son descriptivos y no garantizan premios ni demuestran capacidad predictiva.
 
