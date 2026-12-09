@@ -10,7 +10,7 @@ const publicArchive = JSON.parse(await readFile(resolve(projectRoot, "public/dat
 const sourceArchive = JSON.parse(await readFile(resolve(projectRoot, "data/draws.json"), "utf8"));
 
 assert.ok(staticHtml.includes('<link rel="icon" type="image/svg+xml" href="./icon.svg">'), "La web debe declarar el icono SVG de Bonoloto");
-assert.ok(!staticHtml.includes("Azar uniforme"), "El selector publicado no debe incluir el método retirado Azar uniforme");
+assert.ok(!staticHtml.includes("ai-method-select"), "El laboratorio no debe mostrar un selector de métodos");
 assert.ok(publicIcon.includes('<title>Bonoloto</title>'), "El icono publicado debe identificar Bonoloto");
 assert.ok(publicIcon.includes('<svg'), "El icono publicado debe ser un SVG válido");
 
@@ -33,7 +33,7 @@ assert.ok(publicArchive.draws.length > 0, "El histórico oficial debe conservars
 
 if (sourceArchive.draws.length > 7) {
   const fixedReport = JSON.parse(await readFile(resolve(projectRoot, "public/data/ai-analysis-7.json"), "utf8"));
-  assert.equal(fixedReport.version, "5.1.0");
+  assert.equal(fixedReport.version, "6.0.0");
   assert.equal(fixedReport.window, 7);
   assert.equal(fixedReport.status, "ready");
   assert.equal(fixedReport.drawCount, sourceArchive.draws.filter(draw => draw.date >= "2026-01-01").length);
@@ -51,12 +51,14 @@ if (sourceArchive.draws.length > 7) {
   assert.equal(fixedReport.methodMetrics.length, 6);
   assert.ok(fixedReport.forecast.methodPredictions.every(method => method.combination1.length === 6 && method.combination2.length === 6));
   assert.equal(fixedReport.objective.pairHistoryStart, "2026-01-01");
-  assert.equal(fixedReport.forecast.sharedNumbers <= 3, true);
+  assert.equal(fixedReport.forecast.sharedNumbers <= 2, true);
   assert.equal(fixedReport.forecast.pairHistoryStart, "2026-01-01");
-  assert.equal(fixedReport.objective.predictionStrategy, "highest-sum-of-pair-frequencies");
+  assert.equal(fixedReport.objective.predictionStrategy, "equal-weight-method-voting-with-structural-diversity");
   assert.equal(fixedReport.forecast.numbers.length, 6);
   assert.equal(fixedReport.forecast.alternatives.length, 6);
-  assert.ok(fixedReport.forecast.numbers.filter(n => fixedReport.forecast.alternatives.includes(n)).length <= 3);
+  assert.ok(fixedReport.forecast.numbers.filter(n => fixedReport.forecast.alternatives.includes(n)).length <= 2);
+  assert.equal(fixedReport.forecast.ensembleDetails.methodCount, 6);
+  assert.equal(fixedReport.forecast.numberScores.length, 49);
   assert.equal(fixedReport.forecast.alternativeSelectionReasons.length, 6);
   assert.ok(Number.isFinite(fixedReport.metrics.alternative.meanHits));
   assert.ok(Number.isFinite(fixedReport.audit.alternative.meanHits));
