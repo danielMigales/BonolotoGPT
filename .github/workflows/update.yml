@@ -23,17 +23,30 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Comprobar medianoche peninsular
+      - name: Identificar el disparo de medianoche peninsular
         id: schedule_gate
         if: github.event_name == 'schedule'
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
-          HOUR="$(TZ=Europe/Madrid date +'%H')"
-          if [ "$HOUR" = "00" ]; then
+          # GitHub Actions puede retrasar los eventos schedule. No se debe
+          # descartar una ejecución válida por mirar la hora REAL del runner.
+          # Se identifica cuál de los dos cron corresponde al huso vigente.
+          OFFSET="$(TZ=Europe/Madrid date +'%z')"
+          case "$OFFSET" in
+            +0100) EXPECTED_CRON='0 23 * * *' ;;
+            +0200) EXPECTED_CRON='0 22 * * *' ;;
+            *)
+              echo "Huso horario inesperado para Europe/Madrid: $OFFSET"
+              exit 1
+              ;;
+          esac
+          if [ "$SCHEDULE_CRON" = "$EXPECTED_CRON" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Ejecución válida: son las 00:00 en Europe/Madrid."
+            echo "Disparo correcto para Europe/Madrid ($OFFSET); se ejecutará la actualización aunque GitHub haya retrasado el inicio."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Ejecución descartada: este disparo corresponde a la otra estación horaria."
+            echo "Disparo alternativo ($SCHEDULE_CRON); el cron correcto para Europe/Madrid ($OFFSET) es $EXPECTED_CRON."
           fi
       - name: Obtener código
         if: github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true'
