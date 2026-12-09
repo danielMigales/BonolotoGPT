@@ -74,3 +74,8 @@ El Laboratorio IA debe permitir seleccionar siete métodos independientes (azar 
 ## Decisión del propietario — 9 de diciembre de 2026: consenso conjunto
 
 El selector de métodos se elimina. Los seis métodos analíticos participan simultáneamente y con igual peso en un consenso que selecciona dos combinaciones de seis números, con máximo dos números compartidos. El motor incorpora además señales de parejas, paridad y distancias. No se garantiza un mínimo de aciertos ni premios.
+
+
+## Decisión del propietario — 9 de diciembre de 2026: consenso conjunto
+
+El selector de métodos se elimina. Los seis métodos analíticos participan simultáneamente y con igual peso en un consenso que selecciona dos combinaciones de seis números, con máximo dos números compartidos. El motor incorpora además señales de parejas, paridad y distancias. No se garantiza un mínimo de aciertos ni premios.
