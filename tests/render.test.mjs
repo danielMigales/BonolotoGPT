@@ -6,7 +6,7 @@ test('El Laboratorio IA está disponible y presenta dos combinaciones experiment
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/id="view-ai"[^>]*>Laboratorio IA/);
  assert.match(html,/id="ai-view"/);
- assert.ok(html.includes('method.combination1.map'));assert.ok(html.includes('method.combination2.map'));
+ assert.ok(html.includes('first.map(aiBall)'));assert.ok(html.includes('second.map(aiBall)'));
  assert.ok(html.includes('function renderAi(report)'));
  assert.match(html,/Se necesitan al menos 8 sorteos oficiales/);
  assert.match(html,/id="ai-sync-status" class="ai-sync-status" role="status" hidden/);
@@ -18,7 +18,7 @@ test('La propuesta explica la selección y contrasta el sorteo anterior',async()
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/Combinación 1/);assert.match(html,/Combinación 2/);
  assert.match(html,/Justificación de la combinación 1/);assert.match(html,/Justificación de la combinación 2/);
- assert.match(html,/selectedPairs/);
+ assert.match(html,/respaldo de/);
  assert.match(html,/ai-forecast-result/);
 });
 test('La interfaz muestra los resultados sin etiquetas de procedencia',async()=>{
@@ -51,15 +51,11 @@ test('La portada no muestra el bote estimado ni el resumen de métricas',async()
  assert.match(html,/<section class="stats" aria-label="Resumen del archivo" hidden>/);
 });
 
-test('El laboratorio permite seleccionar seis métodos vigentes, explica ambos boletos y contrasta sus aciertos',async()=>{
+test('El laboratorio presenta un consenso conjunto y elimina el selector de métodos',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
- for(const id of ['cumulative','recent','recency','pairs','bayes','markov'])assert.ok(html.includes('option value="'+id+'"'));
- assert.doesNotMatch(html,/option value="uniform"/);
- assert.match(html,/id="ai-method-select"/);
- assert.match(html,/method\.description/);
- assert.match(html,/Combinación 1 prevista/);
- assert.match(html,/Combinación 2 prevista/);
- assert.match(html,/methodMetrics/);
- assert.match(html,/ai-forecast-result/);
+ assert.doesNotMatch(html,/ai-method-select|option value="(cumulative|recent|recency|pairs|bayes|markov)"/);
+ assert.match(html,/renderEnsemble\(report\)/);
+ assert.match(html,/Consenso conjunto/);
+ assert.match(html,/methodCount/);
  assert.match(html,/id="recent-repetitions-card"/);
 });
