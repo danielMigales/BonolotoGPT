@@ -5,8 +5,6 @@ on:
     # Medianoche en España: 22:00 UTC en verano (CEST) y 23:00 UTC en invierno (CET).
     - cron: '0 22 * * *'
     - cron: '0 23 * * *'
-  pull_request:
-    branches: [main]
 permissions:
   contents: write
   pages: write
