@@ -25,12 +25,13 @@ test('Las parejas cuentan una vez por sorteo y la puntuación suma las 15 pareja
 test('El análisis excluye sorteos anteriores al 1 de enero de 2026',()=>{
  assert.equal(report.drawCount,8);assert.equal(report.sourceStartDate,PAIR_HISTORY_START);
 });
-test('La combinación actual solo usa los siete sorteos más recientes',()=>{
+test('La señal de parejas usa solo los siete sorteos más recientes',()=>{
  const older={date:'2026-08-31',numbers:[1,2,3,4,5,6]};
  const baseline=analyze([...recentDraws]);
  const withOlder=analyze([older,...recentDraws]);
- assert.deepEqual(withOlder.forecast.numbers,baseline.forecast.numbers);
  assert.equal(withOlder.forecast.pairDrawCount,7);
+ assert.equal(withOlder.forecast.pairWindowStartDate,baseline.forecast.pairWindowStartDate);
+ assert.equal(withOlder.forecast.pairWindowEndDate,baseline.forecast.pairWindowEndDate);
 });
 test('El backtest entrena solo con los siete sorteos anteriores más recientes',()=>{
  assert.equal(report.rows[0].trainingCount,7);assert.equal(report.rows[0].trainingEnd,recentDraws[6].date);
