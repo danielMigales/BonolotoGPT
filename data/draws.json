@@ -4,8 +4,23 @@
   "source": "SELAE",
   "importSource": "https://lotoideas.com/bonoloto-resultados-historicos-de-todos-los-sorteos/",
   "checkedAt": "2026-12-08T15:43:00.000Z",
-  "latestDate": "2026-12-07",
+  "latestDate": "2026-12-08",
   "draws": [
+    {
+      "id": "BONO-20261208",
+      "date": "2026-12-08",
+      "numbers": [
+        8,
+        9,
+        24,
+        29,
+        41,
+        49
+      ],
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-08-de-diciembre-de-2026",
+      "complementario": 1,
+      "reintegro": 5
+    },
     {
       "id": "BONO-20261207",
       "date": "2026-12-07",
