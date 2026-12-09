@@ -10,6 +10,7 @@ const publicArchive = JSON.parse(await readFile(resolve(projectRoot, "public/dat
 const sourceArchive = JSON.parse(await readFile(resolve(projectRoot, "data/draws.json"), "utf8"));
 
 assert.ok(staticHtml.includes('<link rel="icon" type="image/svg+xml" href="./icon.svg">'), "La web debe declarar el icono SVG de Bonoloto");
+assert.ok(!staticHtml.includes("Azar uniforme"), "El selector publicado no debe incluir el método retirado Azar uniforme");
 assert.ok(publicIcon.includes('<title>Bonoloto</title>'), "El icono publicado debe identificar Bonoloto");
 assert.ok(publicIcon.includes('<svg'), "El icono publicado debe ser un SVG válido");
 
