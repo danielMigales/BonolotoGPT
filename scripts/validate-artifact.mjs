@@ -33,7 +33,7 @@ assert.ok(publicArchive.draws.length > 0, "El histórico oficial debe conservars
 
 if (sourceArchive.draws.length > 7) {
   const fixedReport = JSON.parse(await readFile(resolve(projectRoot, "public/data/ai-analysis-7.json"), "utf8"));
-  assert.equal(fixedReport.version, "5.0.0");
+  assert.equal(fixedReport.version, "5.1.0");
   assert.equal(fixedReport.window, 7);
   assert.equal(fixedReport.status, "ready");
   assert.equal(fixedReport.drawCount, sourceArchive.draws.filter(draw => draw.date >= "2026-01-01").length);
@@ -46,9 +46,9 @@ if (sourceArchive.draws.length > 7) {
   assert.ok(Number.isFinite(fixedReport.audit.deltaVsRandom));
   assert.ok(Number.isFinite(fixedReport.metrics.recent100.threePlusRate));
   assert.ok(Array.isArray(fixedReport.forecast.recentSignals));
-  assert.deepEqual(fixedReport.methods, ["Azar uniforme", "Frecuencia acumulada", "Frecuencia reciente", "Recencia ponderada", "Parejas y estructura", "Bayes regularizado", "Markov regularizado"]);
-  assert.equal(fixedReport.forecast.methodPredictions.length, 7);
-  assert.equal(fixedReport.methodMetrics.length, 7);
+  assert.deepEqual(fixedReport.methods, ["Frecuencia acumulada", "Frecuencia reciente", "Recencia ponderada", "Parejas y estructura", "Bayes regularizado", "Markov regularizado"]);
+  assert.equal(fixedReport.forecast.methodPredictions.length, 6);
+  assert.equal(fixedReport.methodMetrics.length, 6);
   assert.ok(fixedReport.forecast.methodPredictions.every(method => method.combination1.length === 6 && method.combination2.length === 6));
   assert.equal(fixedReport.objective.pairHistoryStart, "2026-01-01");
   assert.equal(fixedReport.forecast.sharedNumbers <= 3, true);
