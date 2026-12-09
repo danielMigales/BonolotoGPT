@@ -6,24 +6,17 @@ Aplicación web en español para consultar los últimos sorteos de Bonoloto y el
 
 - Consulta de los últimos resultados y del histórico por fechas.
 - Complementario y reintegro cuando constan en el resultado.
-- Laboratorio experimental con seis métodos independientes; cada método genera dos combinaciones diferenciadas de seis números.
+- Laboratorio experimental con un consenso único que combina seis métodos y genera dos combinaciones diferenciadas de seis números.
 - Backtesting cronológico descriptivo y auditoría frente a una referencia aleatoria teórica.
 - Actualización y validación del histórico con fuentes de SELAE.
 
-## Métodos del laboratorio
+## Consenso del laboratorio
 
-El Laboratorio IA permite seleccionar entre seis métodos independientes. Cada método genera dos combinaciones de seis números y muestra una explicación específica de los criterios aplicados a cada una:
+El Laboratorio IA ya no requiere elegir un método. Los seis métodos trabajan simultáneamente: Frecuencia acumulada (últimos 30 sorteos), Frecuencia reciente (últimos siete), Recencia ponderada, Parejas y estructura, Bayes regularizado y Markov regularizado.
 
-1. **Frecuencia acumulada:** apariciones en una ventana móvil de los últimos 30 sorteos; la primera combinación toma los seis primeros y la segunda los seis siguientes.
-2. **Frecuencia reciente:** apariciones en los últimos siete sorteos; la segunda combinación usa los seis siguientes.
-3. **Recencia ponderada:** suma exponencial de apariciones con semivida de 12 sorteos.
-4. **Parejas y estructura:** combina coapariciones de parejas de los últimos siete sorteos con la distribución par/impar y las distancias. Las dos propuestas comparten como máximo dos números y buscan estructuras diferentes.
-5. **Bayes regularizado:** suaviza los recuentos con un prior uniforme de 20 observaciones por número.
-6. **Markov regularizado:** estima la transición de cada número condicionada a su presencia o ausencia en el sorteo anterior, con prior de fuerza 12.
+Cada método aporta el mismo peso al consenso. El motor agrega sus votos, evalúa los 24 números con mayor respaldo y combina la señal de consenso con coapariciones de parejas, distribución par/impar y distancias entre números. Presenta dos combinaciones de seis números que comparten como máximo dos números, junto con la explicación del respaldo de cada selección.
 
-El método «Azar uniforme» se ha retirado. El selector cambia las combinaciones, las explicaciones y el contraste de aciertos. La evaluación retrospectiva compara ambos boletos de los seis métodos sobre las mismas cinco predicciones cronológicas más recientes disponibles.
-
-El backtest es cronológico: cada predicción usa únicamente los 7 sorteos anteriores más recientes al que evalúa. Por el coste de la búsqueda exhaustiva, el informe público evalúa las cinco predicciones cronológicas más recientes disponibles. Sus resultados son descriptivos y no garantizan premios ni demuestran capacidad predictiva.
+El backtest es cronológico: cada predicción usa únicamente sorteos anteriores al que evalúa. Sus resultados son descriptivos y no garantizan premios ni demuestran capacidad predictiva.
 
 ## Archivos principales
 

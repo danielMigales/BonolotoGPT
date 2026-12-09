@@ -61,3 +61,12 @@ El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 pare
 - Retirar el método «Azar uniforme» del selector y del cálculo de métodos.
 - «Frecuencia acumulada» deja de usar todo el histórico: se limita a una ventana móvil de los últimos 30 sorteos.
 - «Parejas y estructura» debe generar dos combinaciones claramente diferenciadas; la segunda compartirá como máximo dos números con la primera y favorecerá una estructura par/impar y unas distancias distintas.
+
+
+## DECISIÓN DEL PROPIETARIO — 09-12-2026: CONSENSO DEL LABORATORIO
+
+- Retirar el selector de métodos: el usuario no quiere alternar entre métodos que parecen producir resultados similares.
+- Los seis métodos vigentes trabajan simultáneamente y con el mismo peso para producir una puntuación conjunta.
+- El laboratorio presenta dos combinaciones finales de seis números; ambas tienen la misma importancia y comparten como máximo dos números.
+- La selección combina votos de los seis métodos con señales de parejas y estructura; se explica el respaldo de cada número.
+- No prometer cuatro aciertos ni una combinación ganadora garantizada. Mantener el backtest cronológico y no usar información futura.

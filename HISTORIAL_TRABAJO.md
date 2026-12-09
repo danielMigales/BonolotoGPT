@@ -46,3 +46,23 @@ Motor, interfaz, datos generados, pruebas y workflows comparten ahora un único 
 - Se retira «Azar uniforme» de los métodos disponibles.
 - «Frecuencia acumulada» pasa a calcularse sobre los últimos 30 sorteos, no sobre todo el histórico.
 - «Parejas y estructura» genera dos combinaciones con máximo dos números compartidos y diversidad explícita de estructura.
+
+
+## 9 de diciembre de 2026 — Consenso conjunto de seis métodos
+
+- Se elimina el selector de métodos de la interfaz.
+- Los seis métodos contribuyen con el mismo peso a una puntuación de consenso por número.
+- El motor optimiza dos combinaciones usando consenso, parejas y estructura par/impar y distancias.
+- Las dos combinaciones comparten como máximo dos números.
+- El backtest cronológico evalúa las dos combinaciones finales del consenso; las predicciones individuales se conservan para auditoría interna.
+- No se garantiza un mínimo de aciertos ni premios.
+
+
+## 9 de diciembre de 2026 — Consenso conjunto de seis métodos
+
+- Se elimina el selector de métodos de la interfaz.
+- Los seis métodos contribuyen con el mismo peso a una puntuación de consenso por número.
+- El motor optimiza dos combinaciones usando consenso, parejas y estructura par/impar y distancias.
+- Las dos combinaciones comparten como máximo dos números.
+- El backtest cronológico evalúa las dos combinaciones finales del consenso; las predicciones individuales se conservan para auditoría interna.
+- No se garantiza un mínimo de aciertos ni premios.

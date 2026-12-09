@@ -5,10 +5,6 @@ on:
     # Medianoche en España: 22:00 UTC en verano (CEST) y 23:00 UTC en invierno (CET).
     - cron: '0 22 * * *'
     - cron: '0 23 * * *'
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
 permissions:
   contents: write
   pages: write
@@ -88,16 +84,16 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Configurar GitHub Pages
-        if: github.event_name == 'push' || steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true'
         uses: actions/configure-pages@v6
         with:
           enablement: true
       - name: Preparar archivos públicos
-        if: github.event_name == 'push' || steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
       - name: Publicar web actualizada
-        if: github.event_name == 'push' || steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
