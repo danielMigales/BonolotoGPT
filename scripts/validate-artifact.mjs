@@ -5,14 +5,13 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const staticHtml = await readFile(resolve(projectRoot, "public/index.html"), "utf8");
+const publicIcon = await readFile(resolve(projectRoot, "public/icon.svg"), "utf8");
 const publicArchive = JSON.parse(await readFile(resolve(projectRoot, "public/data/draws.json"), "utf8"));
 const sourceArchive = JSON.parse(await readFile(resolve(projectRoot, "data/draws.json"), "utf8"));
 
-assert.ok(!staticHtml.includes('href="./icon.svg"'), "La web no debe mostrar el favicon de marca");
-assert.ok(!staticHtml.includes('<img src="./icon.svg" alt="">'), "La web no debe mostrar el logotipo");
-for (const marker of ["brand-icon", "header{", "header>div{", ".brand{", ".edition{"]) assert.ok(!staticHtml.includes(marker), "El artefacto no debe conservar estilos de marca: " + marker);
-assert.ok(!staticHtml.includes("<header"), "La web no debe conservar la cabecera de marca");
-await assert.rejects(readFile(resolve(projectRoot, "public/icon.svg"), "utf8"), "El icono de marca no debe publicarse");
+assert.ok(staticHtml.includes('<link rel="icon" type="image/svg+xml" href="./icon.svg">'), "La web debe declarar el icono SVG de Bonoloto");
+assert.ok(publicIcon.includes('<title>Bonoloto</title>'), "El icono publicado debe identificar Bonoloto");
+assert.ok(publicIcon.includes('<svg'), "El icono publicado debe ser un SVG válido");
 
 assert.ok(staticHtml.includes("Histórico de resultados"));
 assert.ok(staticHtml.includes("Últimos 10"), "La portada debe mostrar diez sorteos recientes");

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bonoloto">
+  <title>Bonoloto</title>
+  <path d="M11 43V11h42v32" fill="none" stroke="#68852d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#68852d">
+    <circle cx="25" cy="25" r="10"/>
+    <circle cx="39" cy="25" r="10"/>
+    <circle cx="25" cy="39" r="10"/>
+    <circle cx="39" cy="39" r="10"/>
+  </g>
+  <path d="M32 32c2 8 7 12 13 16" fill="none" stroke="#68852d" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
