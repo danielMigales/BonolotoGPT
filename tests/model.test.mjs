@@ -6,12 +6,12 @@ function draws(count=8){const out=[];let date=new Date('2026-09-01T12:00:00Z');f
 const recentDraws=draws();
 const report=analyze([{date:'2025-12-31',numbers:[40,41,42,43,44,45]},...recentDraws]);
 test('El laboratorio ofrece seis métodos y dos combinaciones por método',()=>{
- assert.deepEqual(report.methods,['Frecuencia acumulada','Frecuencia reciente','Recencia ponderada','Parejas y estructura','Bayes regularizado','Markov regularizado']);assert.equal(report.version,'5.1.0');assert.equal(report.forecast.methodPredictions.length,6);assert.equal(report.methodMetrics.length,6);assert.ok(report.forecast.methodPredictions.every(method=>method.combination1.length===6&&method.combination2.length===6&&new Set(method.combination1).size===6&&new Set(method.combination2).size===6));assert.ok(report.rows.every(row=>row.expertHits.length===6&&row.expertSecondHits.length===6));
- assert.equal(report.objective.predictionStrategy,'highest-sum-of-pair-frequencies');
+ assert.deepEqual(report.methods,['Frecuencia acumulada','Frecuencia reciente','Recencia ponderada','Parejas y estructura','Bayes regularizado','Markov regularizado']);assert.equal(report.version,'6.0.0');assert.equal(report.forecast.methodPredictions.length,6);assert.equal(report.methodMetrics.length,6);assert.ok(report.forecast.methodPredictions.every(method=>method.combination1.length===6&&method.combination2.length===6&&new Set(method.combination1).size===6&&new Set(method.combination2).size===6));assert.ok(report.rows.every(row=>row.expertHits.length===6&&row.expertSecondHits.length===6));
+ assert.equal(report.objective.predictionStrategy,'equal-weight-method-voting-with-structural-diversity');
  assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.alternatives.length,6);
  assert.equal(report.forecast.selectionReasons.length,6);assert.equal(report.forecast.alternativeSelectionReasons.length,6);
- assert.ok(report.forecast.sharedNumbers<=3);assert.equal(report.forecast.pairHistoryStart,PAIR_HISTORY_START);
- assert.equal(report.forecast.score,scoreCombination(report.forecast.numbers,pairFrequencies(recentDraws.slice(-7))));
+ assert.ok(report.forecast.sharedNumbers<=2);assert.equal(report.forecast.pairHistoryStart,PAIR_HISTORY_START);
+ assert.ok(report.forecast.score>0&&report.forecast.score<=1);assert.equal(report.forecast.ensembleDetails.methodCount,6);assert.equal(report.forecast.numberScores.length,49);
  assert.equal(report.forecast.pairDrawCount,7);
  assert.equal(report.forecast.pairWindowStartDate,recentDraws[1].date);
  assert.equal(report.forecast.pairWindowEndDate,recentDraws[7].date);
@@ -39,7 +39,7 @@ test('El backtest entrena solo con los siete sorteos anteriores más recientes',
 test('Ventana mínima, fechas y estadísticas descriptivas',()=>{
  assert.equal(analyze(recentDraws.slice(0,7)).status,'insufficient');
  assert.throws(()=>analyze(recentDraws,{window:18}));
- assert.equal(nextDrawDate('2026-10-19'),'2026-10-20');assert.equal(MODEL_VERSION,'5.1.0');
+ assert.equal(nextDrawDate('2026-10-19'),'2026-10-20');assert.equal(MODEL_VERSION,'6.0.0');
  const p=patterns([{numbers:[1,2,3,4,5,6]},{numbers:[1,2,10,20,30,40]}]);
  assert.equal(p.frequency[0].count,2);assert.equal(p.pairs.find(x=>x.numbers.join('-')==='1-2').count,2);
 });
@@ -63,4 +63,15 @@ test('Parejas y estructura genera dos propuestas realmente distintas',()=>{
  assert.notDeepEqual(method.combination1,method.combination2);
  assert.equal(new Set(method.combination1).size,6);
  assert.equal(new Set(method.combination2).size,6);
+});
+
+test('El consenso combina los seis métodos y produce dos apuestas distintas',()=>{
+ assert.equal(report.forecast.ensembleDetails.methodCount,6);
+ assert.equal(report.forecast.ensembleDetails.weights,'iguales');
+ assert.equal(report.forecast.sharedNumbers<=2,true);
+ for(const n of [...report.forecast.numbers,...report.forecast.alternatives]){
+  const item=report.forecast.numberScores.find(x=>x.number===n);
+  assert.ok(item&&item.methodNames.length>0);
+ }
+ assert.ok(report.rows.every(row=>row.predicted.length===6&&row.predictedAlternatives.length===6));
 });
