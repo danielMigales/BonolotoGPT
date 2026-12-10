@@ -14,16 +14,16 @@ Aplicación web en español para consultar los últimos sorteos de Bonoloto y el
 
 El Laboratorio IA genera **dos combinaciones**: una principal y una segunda alternativa diversificada mediante un motor que integra seis señales: Frecuencia acumulada (últimos 30 sorteos), Frecuencia reciente (últimos siete), Recencia ponderada, Parejas y estructura, Bayes regularizado y Markov regularizado.
 
-Los seis métodos producen rankings y propuestas independientes. El motor unifica sus votos, da más peso a los números respaldados por varias señales y calibra dinámicamente la contribución de cada método usando únicamente predicciones cronológicas anteriores. La calibración aplica regularización hacia el rendimiento aleatorio teórico para evitar que unas pocas observaciones disparen el peso de un método. Después evalúa combinaciones de seis números dentro del grupo de 24 con mayor consenso e incorpora señales moderadas de parejas, paridad y distancias. La primera maximiza la puntuación conjunta; la segunda se selecciona entre las propuestas restantes para diversificar, compartiendo como máximo dos números con la principal. El backtesting mide ambas por separado.
+Los seis métodos producen rankings y propuestas independientes. El motor agrega los rankings completos de los 49 números mediante una puntuación Borda normalizada, en vez de limitarse a contar votos de los doce primeros de cada método. La calibración de pesos usa solo predicciones cronológicas anteriores y una regularización reforzada para reducir el sobreajuste a rachas cortas. Después evalúa combinaciones de seis números dentro del grupo de 24 con mayor consenso e incorpora señales moderadas de parejas, paridad y distancias. La primera maximiza la puntuación conjunta; la segunda se selecciona entre las propuestas restantes para diversificar, compartiendo como máximo dos números con la principal. El backtesting mide ambas por separado.
 
-El backtesting evalúa las últimas 60 predicciones disponibles; cada una se calcula exclusivamente con sorteos anteriores. El histórico de evaluación se amplía respecto a la versión anterior para que la calibración no dependa de solo cinco fechas. Los resultados son descriptivos: ningún algoritmo puede garantizar tres aciertos ni predecir un sorteo aleatorio.
+El backtesting evalúa las últimas 60 predicciones disponibles; cada una se calcula exclusivamente con sorteos anteriores. El agregador Borda conserva la posición de cada número en los seis rankings, por lo que aprovecha la información completa de cada método y no solo su corte entre los seis primeros y los seis siguientes. El histórico de evaluación se amplía respecto a la versión anterior para que la calibración no dependa de solo cinco fechas. Los resultados son descriptivos: ningún algoritmo puede garantizar tres aciertos ni predecir un sorteo aleatorio.
 
 ## Archivos principales
 
 - `data/draws.json`: histórico normalizado de sorteos.
 - `web/index.html`: interfaz fuente.
 - `web/logic.js`: lógica de consulta y presentación del histórico.
-- `engine/model.js`: motor de parejas habituales.
+- `engine/model.js`: motor de consenso de seis métodos.
 - `scripts/update_data.py`: descarga y validación del histórico.
 - `scripts/build.mjs`: generación del sitio estático y del informe del laboratorio.
 - `public/`: sitio estático publicado.
@@ -36,6 +36,6 @@ Requiere Node.js 22+ y Python 3.12+. Ejecuta `python scripts/update_data.py`, `n
 
 Repositorio: https://github.com/danielMigales/BonolotoGPT
 
-GitHub Actions comprueba cada día a las 00:00 (hora peninsular) los sorteos faltantes en SELAE. Si hay resultados oficiales nuevos, los valida, ejecuta las pruebas, construye `public/` y publica GitHub Pages. Si SELAE no confirma un resultado, conserva el histórico y marca la ejecución como fallida. También se mantiene la actualización manual.
+La actualización del histórico y la publicación se ejecutan manualmente cuando se solicitan. No hay programación diaria ni publicación automática por cada cambio en `main`.
 
 Nunca se inventan resultados ni se rellenan datos ausentes con ejemplos.
