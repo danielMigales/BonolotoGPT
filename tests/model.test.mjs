@@ -7,7 +7,7 @@ const recentDraws=draws();
 const report=analyze([{date:'2025-12-31',numbers:[40,41,42,43,44,45]},...recentDraws]);
 test('El laboratorio ofrece seis métodos y dos combinaciones por método',()=>{
  assert.deepEqual(report.methods,['Frecuencia acumulada','Frecuencia reciente','Recencia ponderada','Parejas y estructura','Bayes regularizado','Markov regularizado']);assert.equal(report.version,'8.0.0');assert.equal(report.forecast.methodPredictions.length,6);assert.ok(report.forecast.methodPredictions.every(method=>method.rankedNumbers.length===49&&method.rankedNumbers[0].rank===1&&method.rankedNumbers[48].rank===49));assert.equal(report.methodMetrics.length,6);assert.ok(report.forecast.methodPredictions.every(method=>method.combination1.length===6&&method.combination2.length===6&&new Set(method.combination1).size===6&&new Set(method.combination2).size===6));assert.ok(report.rows.every(row=>row.expertHits.length===6&&row.expertSecondHits.length===6));
- assert.equal(report.objective.predictionStrategy,'walk-forward-calibrated-six-method-consensus-two-tickets');
+ assert.equal(report.objective.predictionStrategy,'walk-forward-borda-six-method-consensus-two-tickets');
  assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.alternatives.length,6);
  assert.equal(report.forecast.selectionReasons.length,6);assert.equal(report.forecast.alternativeSelectionReasons.length,6);
  assert.ok(report.forecast.sharedNumbers<=2);assert.equal(report.forecast.pairHistoryStart,PAIR_HISTORY_START);
@@ -68,7 +68,7 @@ test('Parejas y estructura genera dos propuestas realmente distintas',()=>{
 
 test('El consenso combina los seis métodos y produce dos apuestas distintas',()=>{
  assert.equal(report.forecast.ensembleDetails.methodCount,6);
- assert.match(report.forecast.ensembleDetails.weights,/calibrados/);assert.equal(report.forecast.ensembleDetails.methodWeights.length,6);assert.ok(Math.abs(report.forecast.ensembleDetails.methodWeights.reduce((sum,item)=>sum+item.weight,0)-6)<0.02);
+ assert.match(report.forecast.ensembleDetails.weights,/Borda/);assert.equal(report.forecast.ensembleDetails.methodWeights.length,6);assert.ok(Math.abs(report.forecast.ensembleDetails.methodWeights.reduce((sum,item)=>sum+item.weight,0)-6)<0.02);
  assert.equal(report.forecast.sharedNumbers<=2,true);
  for(const n of [...report.forecast.numbers,...report.forecast.alternatives]){
   const item=report.forecast.numberScores.find(x=>x.number===n);
