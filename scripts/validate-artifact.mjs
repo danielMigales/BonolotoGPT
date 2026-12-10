@@ -33,7 +33,7 @@ assert.ok(publicArchive.draws.length > 0, "El histórico oficial debe conservars
 
 if (sourceArchive.draws.length > 7) {
   const fixedReport = JSON.parse(await readFile(resolve(projectRoot, "public/data/ai-analysis-7.json"), "utf8"));
-  assert.equal(fixedReport.version, "7.0.0");
+  assert.equal(fixedReport.version, "8.0.0");
   assert.equal(fixedReport.window, 7);
   assert.equal(fixedReport.status, "ready");
   assert.equal(fixedReport.drawCount, sourceArchive.draws.filter(draw => draw.date >= "2026-01-01").length);
@@ -53,7 +53,7 @@ if (sourceArchive.draws.length > 7) {
   assert.equal(fixedReport.objective.pairHistoryStart, "2026-01-01");
   assert.equal(fixedReport.forecast.sharedNumbers <= 2, true);
   assert.equal(fixedReport.forecast.pairHistoryStart, "2026-01-01");
-  assert.equal(fixedReport.objective.predictionStrategy, "walk-forward-calibrated-six-method-consensus-two-tickets");
+  assert.equal(fixedReport.objective.predictionStrategy, "walk-forward-borda-six-method-consensus-two-tickets");
   assert.equal(fixedReport.forecast.numbers.length, 6);
   assert.equal(fixedReport.forecast.alternatives.length, 6);
   assert.ok(fixedReport.forecast.numbers.filter(n => fixedReport.forecast.alternatives.includes(n)).length <= 2);
