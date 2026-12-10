@@ -75,6 +75,25 @@ class UpdateDataScheduleTests(unittest.TestCase):
         )
         self.assertEqual(record['numbers'], [7, 8, 10, 13, 41, 43])
 
+    def test_parses_widget_with_comma_separated_numbers_and_full_bonus_labels(self):
+        record = normalize_widget(
+            '2026-12-09',
+            '<div>08, 11, 21, 41, 47, 48</div>'
+            '<p>Complementario: 34</p><p>Reintegro: 4</p>',
+        )
+        self.assertEqual(record['numbers'], [8, 11, 21, 41, 47, 48])
+        self.assertEqual(record['complementario'], 34)
+        self.assertEqual(record['reintegro'], 4)
+
+    def test_parses_widget_with_comma_separated_numbers_and_c_r_labels(self):
+        record = normalize_widget(
+            '2026-12-09',
+            '<p>08, 11, 21, 41, 47, 48 C: 34 R: 4</p>',
+        )
+        self.assertEqual(record['numbers'], [8, 11, 21, 41, 47, 48])
+        self.assertEqual(record['complementario'], 34)
+        self.assertEqual(record['reintegro'], 4)
+
     def test_bulk_csv_parses_dates_and_keeps_only_six_numbers(self):
         body = 'Fecha,N1,N2,N3,N4,N5,N6,C\n17/10/2026,18,32,37,38,42,49,20\n18/10/2026,9,18,21,23,48,49,29\n'
         rows = parse_bulk_csv(body, dt.date(2026, 10, 18))
