@@ -6,7 +6,7 @@ test('El Laboratorio IA presenta una combinación única generada por seis méto
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/id="view-ai"[^>]*>Laboratorio IA/);
  assert.match(html,/id="ai-view"/);
- assert.ok(html.includes('first.map(aiBall)'));assert.ok(html.includes('second.map(aiBall)'));
+ assert.ok(html.includes('first.map(aiBall)'));assert.ok(!html.includes('second.map(aiBall)'));assert.ok(html.includes('Combinación recomendada'));
  assert.ok(html.includes('function renderAi(report)'));
  assert.match(html,/Se necesitan al menos 8 sorteos oficiales/);
  assert.match(html,/id="ai-sync-status" class="ai-sync-status" role="status" hidden/);
