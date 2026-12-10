@@ -1,3 +1,4 @@
 Temporary validation trigger for the v7 laboratory model.
 Validation rerun after fixing version and artifact assertions.
 Validation rerun after aligning v7 tests with the single-combination UI.
+One final rendering-test alignment.
