@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
-test('El Laboratorio IA está disponible y presenta dos combinaciones experimentales de seis números',async()=>{
+test('El Laboratorio IA presenta una combinación única generada por seis métodos',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/id="view-ai"[^>]*>Laboratorio IA/);
  assert.match(html,/id="ai-view"/);
@@ -16,8 +16,8 @@ test('El Laboratorio IA está disponible y presenta dos combinaciones experiment
 });
 test('La propuesta explica la selección y contrasta el sorteo anterior',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
- assert.match(html,/Combinación 1/);assert.match(html,/Combinación 2/);
- assert.match(html,/Justificación de la combinación 1/);assert.match(html,/Justificación de la combinación 2/);
+ assert.match(html,/Combinación recomendada/);assert.doesNotMatch(html,/Combinación 2 prevista/);
+ assert.match(html,/Justificación de la combinación/);
  assert.match(html,/respaldo de/);
  assert.match(html,/ai-forecast-result/);
 });
@@ -55,7 +55,7 @@ test('El laboratorio presenta un consenso conjunto y elimina el selector de mét
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.doesNotMatch(html,/ai-method-select|option value="(cumulative|recent|recency|pairs|bayes|markov)"/);
  assert.match(html,/renderEnsemble\(report\)/);
- assert.match(html,/Consenso conjunto/);
+ assert.match(html,/Método único · consenso adaptativo/);
  assert.match(html,/methodCount/);
  assert.match(html,/id="recent-repetitions-card"/);
 });
