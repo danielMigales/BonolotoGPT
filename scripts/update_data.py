@@ -32,9 +32,8 @@ def normalize_widget(day, body):
     text = re.sub(r'\s+', ' ', text).strip()
 
     n = r'(\d{1,2})'
-    # SELAE y su pasarela de lectura han presentado los números con
-    # guiones, espacios o comas; los campos extra aparecen como C(34)/R(4)
-    # o como etiquetas completas "Complementario: 34 / Reintegro: 4".
+    # Admite números separados por guiones, espacios o comas, y campos extra
+    # en formato C(34)/R(4) o con etiquetas completas de premio.
     sep = r'(?:\s*[-–,;|·]\s*|\s+)'
     pattern = (
         n + sep + n + sep + n + sep + n + sep + n + sep + n
