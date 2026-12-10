@@ -1,1 +1,2 @@
 Temporary validation trigger for the v7 laboratory model.
+Validation rerun after fixing version and artifact assertions.
