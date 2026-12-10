@@ -18,7 +18,7 @@ test('La propuesta explica la selección y contrasta el sorteo anterior',async()
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/Combinación principal/);assert.match(html,/Segunda combinación · alternativa diversificada/);assert.match(html,/Contraste de las dos apuestas/);
  assert.match(html,/Justificación de la combinación/);
- assert.match(html,/respaldo de/);
+ assert.match(html,/top 24 en/);
  assert.match(html,/ai-forecast-result/);
 });
 test('La interfaz muestra los resultados sin etiquetas de procedencia',async()=>{
@@ -55,7 +55,7 @@ test('El laboratorio presenta un consenso conjunto y elimina el selector de mét
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.doesNotMatch(html,/ai-method-select|option value="(cumulative|recent|recency|pairs|bayes|markov)"/);
  assert.match(html,/renderEnsemble\(report\)/);
- assert.match(html,/Dos apuestas · consenso adaptativo/);
+ assert.match(html,/Dos apuestas · consenso Borda/);
  assert.match(html,/methodCount/);
  assert.match(html,/id="recent-repetitions-card"/);
 });
