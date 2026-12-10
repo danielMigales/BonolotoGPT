@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
-test('El Laboratorio IA presenta una combinación única generada por seis métodos',async()=>{
+test('El Laboratorio IA presenta dos combinaciones generadas por seis métodos',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.match(html,/id="view-ai"[^>]*>Laboratorio IA/);
  assert.match(html,/id="ai-view"/);
- assert.ok(html.includes('first.map(aiBall)'));assert.ok(!html.includes('second.map(aiBall)'));assert.ok(html.includes('Combinación recomendada'));
+ assert.ok(html.includes('first.map(aiBall)'));assert.ok(html.includes('second.map(aiBall)'));assert.ok(html.includes('Combinación principal'));assert.ok(html.includes('Segunda combinación · alternativa diversificada'));
  assert.ok(html.includes('function renderAi(report)'));
  assert.match(html,/Se necesitan al menos 8 sorteos oficiales/);
  assert.match(html,/id="ai-sync-status" class="ai-sync-status" role="status" hidden/);
@@ -16,7 +16,7 @@ test('El Laboratorio IA presenta una combinación única generada por seis méto
 });
 test('La propuesta explica la selección y contrasta el sorteo anterior',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
- assert.match(html,/Combinación recomendada/);assert.doesNotMatch(html,/Combinación 2 prevista/);
+ assert.match(html,/Combinación principal/);assert.match(html,/Segunda combinación · alternativa diversificada/);assert.match(html,/Contraste de las dos apuestas/);
  assert.match(html,/Justificación de la combinación/);
  assert.match(html,/respaldo de/);
  assert.match(html,/ai-forecast-result/);
@@ -55,7 +55,7 @@ test('El laboratorio presenta un consenso conjunto y elimina el selector de mét
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.doesNotMatch(html,/ai-method-select|option value="(cumulative|recent|recency|pairs|bayes|markov)"/);
  assert.match(html,/renderEnsemble\(report\)/);
- assert.match(html,/Método único · consenso adaptativo/);
+ assert.match(html,/Dos apuestas · consenso adaptativo/);
  assert.match(html,/methodCount/);
  assert.match(html,/id="recent-repetitions-card"/);
 });
