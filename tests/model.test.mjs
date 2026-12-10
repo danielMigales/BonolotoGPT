@@ -7,7 +7,7 @@ const recentDraws=draws();
 const report=analyze([{date:'2025-12-31',numbers:[40,41,42,43,44,45]},...recentDraws]);
 test('El laboratorio ofrece seis métodos y dos combinaciones por método',()=>{
  assert.deepEqual(report.methods,['Frecuencia acumulada','Frecuencia reciente','Recencia ponderada','Parejas y estructura','Bayes regularizado','Markov regularizado']);assert.equal(report.version,'7.0.0');assert.equal(report.forecast.methodPredictions.length,6);assert.equal(report.methodMetrics.length,6);assert.ok(report.forecast.methodPredictions.every(method=>method.combination1.length===6&&method.combination2.length===6&&new Set(method.combination1).size===6&&new Set(method.combination2).size===6));assert.ok(report.rows.every(row=>row.expertHits.length===6&&row.expertSecondHits.length===6));
- assert.equal(report.objective.predictionStrategy,'walk-forward-calibrated-six-method-consensus-single-ticket');
+ assert.equal(report.objective.predictionStrategy,'walk-forward-calibrated-six-method-consensus-two-tickets');
  assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.alternatives.length,6);
  assert.equal(report.forecast.selectionReasons.length,6);assert.equal(report.forecast.alternativeSelectionReasons.length,6);
  assert.ok(report.forecast.sharedNumbers<=2);assert.equal(report.forecast.pairHistoryStart,PAIR_HISTORY_START);
@@ -77,4 +77,4 @@ test('El consenso combina los seis métodos y produce dos apuestas distintas',()
  assert.ok(report.rows.every(row=>row.predicted.length===6&&row.predictedAlternatives.length===6));
 });
 
-test('El consenso adaptativo conserva una sola apuesta principal y calibra seis pesos sin mirar el futuro',()=>{assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.ensembleDetails.methodCount,6);assert.equal(report.forecast.methodWeights.length,6);assert.ok(report.rows.every(row=>row.weightsBefore.length===6));assert.ok(report.forecast.numbers.every(n=>report.forecast.numberScores.some(x=>x.number===n&&x.methodNames.length>0)));});
+test('El consenso adaptativo genera dos apuestas y calibra seis pesos sin mirar el futuro',()=>{assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.ensembleDetails.methodCount,6);assert.equal(report.forecast.methodWeights.length,6);assert.ok(report.rows.every(row=>row.weightsBefore.length===6&&row.predictedAlternatives.length===6&&Number.isInteger(row.alternativeHits)));assert.equal(report.lastEvaluation.alternatives.length,6);assert.ok(report.forecast.sharedNumbers<=2);assert.ok(report.forecast.numbers.every(n=>report.forecast.numberScores.some(x=>x.number===n&&x.methodNames.length>0)));});
