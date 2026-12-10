@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build-and-deploy:
-    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == 'danielMigales' && startsWith(github.event.issue.title, '[PUBLICAR BONOLOTGPT]'))
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == 'danielMigales' && startsWith(github.event.issue.title, '[PUBLICAR BONOLOTOGPT]'))
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
