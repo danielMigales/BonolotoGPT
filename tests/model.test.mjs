@@ -72,7 +72,7 @@ test('El consenso combina los seis métodos y produce dos apuestas distintas',()
  assert.equal(report.forecast.sharedNumbers<=2,true);
  for(const n of [...report.forecast.numbers,...report.forecast.alternatives]){
   const item=report.forecast.numberScores.find(x=>x.number===n);
-  assert.ok(item&&item.methodNames.length>0);
+  assert.ok(item&&Number.isFinite(item.rankPoints)&&item.rankPoints>0);
  }
  assert.ok(report.rows.every(row=>row.predicted.length===6&&row.predictedAlternatives.length===6));
 });
