@@ -1,6 +1,8 @@
 name: Publicar BonolotoGPT en GitHub Pages
 on:
   workflow_dispatch:
+  issues:
+    types: [opened]
 permissions:
   contents: read
   pages: write
@@ -10,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build-and-deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == 'danielMigales' && startsWith(github.event.issue.title, '[PUBLICAR BONOLOTGPT]'))
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
