@@ -70,3 +70,12 @@ El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 pare
 - El laboratorio presenta dos combinaciones finales de seis números; ambas tienen la misma importancia y comparten como máximo dos números.
 - La selección combina votos de los seis métodos con señales de parejas y estructura; se explica el respaldo de cada número.
 - No prometer cuatro aciertos ni una combinación ganadora garantizada. Mantener el backtest cronológico y no usar información futura.
+
+
+## INCIDENCIA VERIFICADA — 10-12-2026
+
+- El workflow diario está configurado con cron a las 22:00 UTC en verano y 23:00 UTC en invierno, y un control de `Europe/Madrid`. La ejecución #753 del 10-12-2026 confirmó que el disparador correcto de invierno se ejecutó.
+- La ejecución falló en `scripts/update_data.py` al consultar el sorteo del 09-12-2026: SELAE no devolvió una combinación reconocible para el parser actual.
+- Por ese fallo no se ejecutaron pruebas, build, commit ni publicación. El archivo `data/draws.json` conserva 342 sorteos y su último resultado es del 08-12-2026.
+- La causa inmediata comprobada es la adquisición/interpretación de la respuesta SELAE, no la ausencia de programación diaria.
+- Próxima intervención: inspeccionar la respuesta real de SELAE y corregir `normalize_widget()` con pruebas de regresión. Mantener el modo programado SELAE-only, conservar los resultados manuales y no usar fuentes auxiliares para sortear el fallo.
