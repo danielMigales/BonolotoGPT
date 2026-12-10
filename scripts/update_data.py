@@ -32,11 +32,14 @@ def normalize_widget(day, body):
     text = re.sub(r'\s+', ' ', text).strip()
 
     n = r'(\d{1,2})'
-    sep = r'(?:\s*[-–]\s*|\s+)'
+    # SELAE y su pasarela de lectura han presentado los números con
+    # guiones, espacios o comas; los campos extra aparecen como C(34)/R(4)
+    # o como etiquetas completas "Complementario: 34 / Reintegro: 4".
+    sep = r'(?:\s*[-–,;|·]\s*|\s+)'
     pattern = (
         n + sep + n + sep + n + sep + n + sep + n + sep + n
-        + r'\s*(?:Complementario\s*:?\s*)?C\s*\(\s*(\d{1,2})\s*\)'
-        + r'\s*(?:Reintegro\s*:?\s*)?R\s*\(\s*(\d)\s*\)'
+        + r'\s*(?:Complementario\s*:?\s*(?:C\s*)?|C)\s*\(?\s*(\d{1,2})\s*\)?'
+        + r'\s*(?:Reintegro\s*:?\s*(?:R\s*)?|R)\s*\(?\s*(\d)\s*\)?'
     )
     match = re.search(pattern, text, flags=re.IGNORECASE)
     if not match:
