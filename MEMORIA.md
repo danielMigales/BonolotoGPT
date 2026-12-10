@@ -1,81 +1,46 @@
 # Memoria técnica — BonolotoGPT
-Última revisión: 8 de diciembre de 2026.
 
-## Propósito
-BonolotoGPT es una aplicación independiente para consultar el histórico oficial de Bonoloto y analizar combinaciones de seis números. La fuente de resultados es SELAE. No se inventan resultados y no se garantiza capacidad predictiva.
+Última revisión: 10 de diciembre de 2026.
 
-## Regla central
-Cada sorteo se almacena como fecha, identificador oficial, URL oficial y los seis números principales. No se guardan campos auxiliares en el archivo normalizado. La interfaz, las estadísticas, las predicciones, las métricas y el seguimiento utilizan exclusivamente esos seis números.
+## Propósito y alcance
+BonolotoGPT es una aplicación web estática para consultar y analizar los sorteos de Bonoloto. El histórico operativo del proyecto comienza el 1 de enero de 2026. Los resultados se almacenan con su fecha, identificador, seis números principales y procedencia. No se inventan resultados ni se garantiza capacidad predictiva.
 
-## Modelo
-- Versión del motor: 5.1.0.
-- La aplicación genera y evalúa dos combinaciones de seis números, con un máximo de tres números compartidos.
-- Universo: números del 1 al 49; seis números distintos por combinación.
-- La interfaz muestra los cinco sorteos más recientes y permite consultar el histórico.
-- El Laboratorio IA usa una ventana fija de 7 sorteos y requiere 8 sorteos oficiales para evaluar la primera predicción.
-- El método activo suma las frecuencias de las 15 parejas de cada combinación con los sorteos desde el 1 de enero de 2026, sin ponderar antigüedad; la segunda combinación aplica el mismo criterio con un máximo de tres números compartidos.
-- La evaluación registra aciertos de 0 a 6 y compara con una referencia aleatoria reproducible. No implica que el método supere al azar.
+## Decisiones vigentes del propietario
+- El modelo de laboratorio es un consenso simultáneo de seis métodos analíticos, todos con el mismo peso: frecuencia acumulada (ventana de 30 sorteos), frecuencia reciente (siete sorteos), recencia ponderada, parejas y estructura, Bayes regularizado y Markov regularizado.
+- La interfaz presenta dos combinaciones de seis números, con la misma importancia y un máximo de dos números compartidos. Se explican las señales que respaldan cada selección.
+- El backtest es cronológico y no utiliza información futura.
+- No modificar el algoritmo, sus parámetros ni el periodo de datos sin autorización expresa.
+- Los resultados introducidos manualmente por el propietario son válidos y deben conservarse. Nunca deben sobrescribirse al importar resultados.
+- La actualización automática diaria desde SELAE está expresamente autorizada desde el 8 de diciembre de 2026.
+- La actualización programada debe ejecutarse a las 00:00 de Europe/Madrid, detectar fechas faltantes desde el 1 de enero de 2026, usar exclusivamente SELAE y fallar sin fuentes auxiliares si SELAE no confirma un resultado.
+- Cuando hay resultados nuevos y válidos, el proceso debe ejecutar pruebas, construir la web, guardar los datos y publicar GitHub Pages. Si no hay cambios, no debe crear un commit ni republicar.
+- Se conserva el mecanismo de actualización manual/local, que puede utilizar los mecanismos auxiliares existentes.
+- La web debe poder cargar aunque haya errores en el histórico o en artefactos de análisis.
+- La prueba de APK Android está descartada como línea activa.
 
-## Calendario
-El calendario de fechas esperadas se define en `scripts/update_data.py` y en sus pruebas; debe mantenerse coherente con el calendario oficial vigente. El siguiente sorteo se calcula a partir del último resultado oficial.
-
-## Archivos fuente
+## Archivos principales
 - `data/draws.json`: histórico normalizado desde el 1 de enero de 2026.
-- `engine/model.js`: estadísticas, predicción y seguimiento de aciertos.
-- `web/logic.js`: frecuencias y resumen de los seis números.
-- `web/index.html`: interfaz fuente.
-- `public/index.html` y `public/data/`: versión estática para GitHub Pages.
-- `scripts/update_data.py`: descarga y validación de SELAE; conserva seis números en el archivo normalizado.
-- `scripts/build.mjs`: genera el sitio estático y el análisis.
+- `engine/model.js`: motor de análisis, consenso y propuestas.
+- `web/index.html` y `web/logic.js`: interfaz fuente.
+- `scripts/update_data.py`: importación, validación y actualización de resultados.
+- `scripts/build.mjs`: construcción del sitio estático y del informe.
+- `public/`: artefactos publicados en GitHub Pages.
+- `.github/workflows/update.yml`: actualización diaria y ejecución manual.
+- `.github/workflows/deploy-pages.yml`: publicación manual de la web con los datos existentes.
 
-## Estado
-El repositorio contiene histórico y evaluación de predicciones de Bonoloto. La importación histórica combina el CSV auxiliar y consultas de resultados; el control de frecuencias SELAE es agregado y no equivale a verificar uno por uno todos los sorteos. La publicación más reciente debe confirmarse mediante el estado de GitHub Actions.
+## Calendario y publicación automática
+El workflow `Actualizar y validar BonolotoGPT` tiene dos disparos cron UTC para cubrir el cambio CET/CEST: 23:00 UTC en invierno y 22:00 UTC en verano. Un control de `Europe/Madrid` deja pasar únicamente el disparo que corresponde a la medianoche peninsular.
 
-## Verificaciones necesarias
-1. `npm test`
-2. `npm run build`
-3. Confirmar que los archivos generados están sincronizados.
-4. Confirmar que el workflow de publicación finaliza correctamente.
+La ejecución programada activa `BONOLOTO_SELAE_ONLY=1`. No recurre a fuentes alternativas. Si falta un resultado y SELAE no devuelve una combinación reconocible, el proceso falla y no ejecuta pruebas, build, commit ni publicación. Este comportamiento conserva el histórico anterior y evita publicar datos no verificados.
 
+## Incidencia comprobada — 10 de diciembre de 2026
+El workflow programado se ejecutó correctamente en el horario de invierno, pero falló al consultar el sorteo del 9 de diciembre de 2026. El registro de GitHub Actions indica que SELAE no devolvió una combinación reconocible para esa fecha. Por esa razón se omitieron las pruebas, la construcción y la publicación.
 
-## ACLARACIONES VIGENTES DEL PROPIETARIO — 24-11-2026
-Estas aclaraciones sustituyen cualquier indicación contradictoria de las secciones antiguas de esta memoria:
+En el momento de la revisión, `data/draws.json` contiene 342 sorteos y su último resultado es el 8 de diciembre de 2026. El problema observado no es la ausencia del cron: el disparador funcionó. La incidencia está en la obtención o interpretación de la respuesta de SELAE para el sorteo pendiente.
 
-- Los resultados recientes que el propietario facilita manualmente cuando SELAE falla son válidos y fiables. La descarga automática falla repetidamente; no presentarla como funcional.
-- El modelo vigente utiliza **solo parejas habituales**: suma las frecuencias de las 15 parejas de cada combinación con todos los sorteos desde el **1 de enero de 2026**, sin ponderar antigüedad. La segunda combinación aplica el mismo criterio y comparte como máximo tres números con la primera. Esta decisión sustituye la recencia ponderada y la semivida 8.
-- El periodo de interés es desde el **1 de enero del año en curso**, no desde 1988.
-- Los errores del histórico no deben impedir que la web cargue.
-- La APK fue una prueba descartada porque no se actualiza; no es una línea activa.
-- No insistir en que el azar es mejor que el algoritmo.
-- No cambiar decisiones ni ampliar el alcance por iniciativa propia. Verificar el contexto antes de llamar “fallo” a una decisión deliberada. No reabrir cuestiones ya resueltas salvo que el propietario lo solicite.
-
-
-
-## Actualización del laboratorio — 29 de noviembre de 2026
-
-El Laboratorio IA debe permitir seleccionar siete métodos independientes (azar uniforme, frecuencia acumulada, frecuencia reciente, recencia ponderada, parejas y estructura, Bayes regularizado y Markov regularizado). Cada método genera dos combinaciones de seis números, con explicaciones separadas y contraste de aciertos para ambos boletos. La selección no mezcla métodos.
-
-
-## Decisión del propietario — 8 de diciembre de 2026: actualización programada
-
-- BonolotoGPT debe comprobar diariamente los sorteos faltantes a las 00:00 de `Europe/Madrid`, ajustándose a los cambios CET/CEST.
-- El workflow programado activa el modo `BONOLOTO_SELAE_ONLY=1`: consulta resultados oficiales de SELAE, no recurre a fuentes auxiliares y conserva el histórico si SELAE no confirma una fecha.
-- El histórico del proyecto sigue siendo el tramo desde el 1 de enero de 2026. La actualización detecta huecos en ese calendario, mantiene resultados manuales y evita duplicados.
-- Si hay novedades, se ejecutan pruebas, build y publicación de GitHub Pages; si no hay cambios, no se crea commit ni se publica de nuevo.
-
-
-## Decisión del propietario — 8 de diciembre de 2026: revisión del laboratorio
-
-- Eliminar «Azar uniforme» del selector y del motor de métodos.
-- Limitar «Frecuencia acumulada» a los últimos 30 sorteos.
-- Forzar mayor variedad entre las dos propuestas de «Parejas y estructura»: máximo dos números compartidos y diferencias en paridad/distancias.
-
-
-## Decisión del propietario — 9 de diciembre de 2026: consenso conjunto
-
-El selector de métodos se elimina. Los seis métodos analíticos participan simultáneamente y con igual peso en un consenso que selecciona dos combinaciones de seis números, con máximo dos números compartidos. El motor incorpora además señales de parejas, paridad y distancias. No se garantiza un mínimo de aciertos ni premios.
-
-
-## Decisión del propietario — 9 de diciembre de 2026: consenso conjunto
-
-El selector de métodos se elimina. Los seis métodos analíticos participan simultáneamente y con igual peso en un consenso que selecciona dos combinaciones de seis números, con máximo dos números compartidos. El motor incorpora además señales de parejas, paridad y distancias. No se garantiza un mínimo de aciertos ni premios.
+## Verificaciones antes de cerrar cualquier tarea
+1. Leer `AGENTS.md`, `CONTEXTO_PROYECTO.md` y `README.md`.
+2. Revisar los workflows y las ejecuciones recientes de GitHub Actions.
+3. Ejecutar `npm test` y `npm run build` cuando se modifique código o el proceso de datos.
+4. Confirmar que el histórico, los artefactos generados y la documentación están sincronizados.
+5. No declarar una actualización o publicación como completada hasta comprobar la ejecución correspondiente.
