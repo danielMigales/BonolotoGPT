@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Obtener código
         uses: actions/checkout@v7
+      # Sincroniza antes de modificar el histórico: hacer pull después de ejecutar
+      # el importador provoca que Git aborte por los cambios locales sin commit.
+      - name: Sincronizar rama antes de importar
+        run: git pull --rebase origin main
       - name: Configurar Python
         uses: actions/setup-python@v7
         with:
@@ -40,7 +44,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add data/draws.json
           if ! git diff --cached --quiet; then
             git commit -m "Guardar sorteo manual de Bonoloto"
@@ -51,10 +54,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Instalar dependencias y construir la web
+      - name: Instalar dependencias, probar y construir la web
         if: steps.save.outputs.status == 'success'
         run: |
           npm ci
+          npm test
           npm run build
       - name: Configurar GitHub Pages
         if: steps.save.outputs.status == 'success'
@@ -76,16 +80,18 @@ jobs:
         env:
           SAVE_STATUS: ${{ steps.save.outputs.status }}
           SAVE_MESSAGE: ${{ steps.save.outputs.message }}
+          PUBLISH_STATUS: ${{ steps.deployment.outcome }}
         with:
           script: |
             const status = process.env.SAVE_STATUS || 'error';
             const message = process.env.SAVE_MESSAGE || 'No se pudo procesar el sorteo. Revisa la fecha y los campos del formulario.';
+            const published = process.env.PUBLISH_STATUS === 'success';
             const prefix = status === 'success' ? 'Sorteo guardado' : 'No se ha guardado el sorteo';
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: `**${prefix}**\n\n${message}${status === 'success' ? '\n\nEl sorteo se ha guardado y la publicación de la web se ha completado.' : ''}`
+              body: `**${prefix}**\n\n${message}${status === 'success' && published ? '\n\nEl histórico se ha guardado y GitHub Pages se ha publicado correctamente.' : status === 'success' ? '\n\nEl sorteo se ha guardado, pero la publicación no se ha completado. Revisa la ejecución de GitHub Actions.' : ''}`
             });
             await github.rest.issues.update({
               owner: context.repo.owner,
