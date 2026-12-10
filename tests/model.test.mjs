@@ -68,7 +68,7 @@ test('Parejas y estructura genera dos propuestas realmente distintas',()=>{
 
 test('El consenso combina los seis métodos y produce dos apuestas distintas',()=>{
  assert.equal(report.forecast.ensembleDetails.methodCount,6);
- assert.equal(report.forecast.ensembleDetails.weights,'iguales');
+ assert.match(report.forecast.ensembleDetails.weights,/calibrados/);assert.equal(report.forecast.ensembleDetails.methodWeights.length,6);assert.ok(Math.abs(report.forecast.ensembleDetails.methodWeights.reduce((sum,item)=>sum+item.weight,0)-6)<0.02);
  assert.equal(report.forecast.sharedNumbers<=2,true);
  for(const n of [...report.forecast.numbers,...report.forecast.alternatives]){
   const item=report.forecast.numberScores.find(x=>x.number===n);
@@ -76,3 +76,5 @@ test('El consenso combina los seis métodos y produce dos apuestas distintas',()
  }
  assert.ok(report.rows.every(row=>row.predicted.length===6&&row.predictedAlternatives.length===6));
 });
+
+test('El consenso adaptativo conserva una sola apuesta principal y calibra seis pesos sin mirar el futuro',()=>{assert.equal(report.forecast.numbers.length,6);assert.equal(report.forecast.ensembleDetails.methodCount,6);assert.equal(report.forecast.methodWeights.length,6);assert.ok(report.rows.every(row=>row.weightsBefore.length===6));assert.ok(report.forecast.numbers.every(n=>report.forecast.numberScores.some(x=>x.number===n&&x.methodNames.length>0)));});
