@@ -1,68 +1,45 @@
 # Historial de trabajo — BonolotoGPT
 
-Última revisión: 8 de diciembre de 2026.
+Última revisión: 10 de diciembre de 2026.
 
 ## Decisiones vigentes
-
 - El proyecto se dedica exclusivamente a Bonoloto.
-- La combinación analizada contiene seis números principales distintos entre 1 y 49.
-- El único objetivo es evaluar aciertos sobre los seis números principales.
-- El histórico normalizado conserva los resultados y su procedencia.
-- La ventana pública del Laboratorio IA es fija en siete sorteos.
-- La aplicación requiere ocho sorteos para evaluar la primera predicción.
-- No se declara completada una tarea hasta ejecutar pruebas y revisar la publicación.
+- Cada apuesta contiene seis números principales distintos entre 1 y 49.
+- Las dos combinaciones se generan, explican y evalúan por separado y tienen la misma importancia.
+- El histórico operativo comienza el 1 de enero de 2026 y conserva la procedencia de los resultados.
+- El Laboratorio IA utiliza un consenso simultáneo de seis métodos con el mismo peso.
+- La actualización automática diaria a las 00:00 de Europe/Madrid está autorizada desde el 8 de diciembre de 2026.
+- La ejecución programada consulta exclusivamente SELAE; si no confirma un resultado, falla y conserva el histórico anterior.
+- Los resultados manuales introducidos por el propietario se consideran válidos y no deben sobrescribirse.
+- No se declara completada una tarea hasta ejecutar las verificaciones necesarias y revisar GitHub Actions.
 
-## Limpieza aplicada
+## Decisiones de producto y laboratorio
 
-Motor, interfaz, datos generados, pruebas y workflows comparten ahora un único flujo de propuesta y evaluación. Los módulos heredados sin uso se han retirado.
+### 8 de diciembre de 2026 — Actualización diaria autorizada
+- Comprobar diariamente los sorteos faltantes a las 00:00 de Europe/Madrid, ajustándose a CET/CEST.
+- Consultar SELAE como única fuente en el modo programado.
+- Detectar fechas faltantes desde el 1 de enero de 2026, incorporar resultados sin duplicados y conservar los sorteos manuales.
+- Si hay novedades verificadas, ejecutar pruebas, build, guardar los datos y publicar GitHub Pages.
+- Si no hay novedades, no crear un commit ni republicar.
+- Conservar la actualización manual existente.
 
-## 24 de noviembre de 2026 — Cambio autorizado de método
+### 8 de diciembre de 2026 — Revisión del laboratorio
+- Retirar «Azar uniforme».
+- Limitar «Frecuencia acumulada» a los últimos 30 sorteos.
+- Hacer que «Parejas y estructura» produzca propuestas diferenciadas, con máximo dos números compartidos y diversidad de paridad/distancias.
 
-- Se sustituye la recencia ponderada por parejas habituales.
-- El cálculo utiliza todos los sorteos desde el 1 de enero de 2026, sin ponderar antigüedad.
-- La primera combinación maximiza la suma de las frecuencias de sus 15 parejas.
-- La segunda aplica el mismo criterio y comparte como máximo tres números con la primera.
-- Se actualizan motor, pruebas, interfaz, construcción y documentación. No se modifican workflows ni el histórico.
+### 9 de diciembre de 2026 — Consenso conjunto
+- Eliminar el selector de métodos.
+- Hacer que los seis métodos analíticos contribuyan simultáneamente con el mismo peso.
+- Presentar dos combinaciones finales de seis números con máximo dos números compartidos.
+- Combinar votos de métodos con señales de parejas y estructura.
+- Mantener el backtest cronológico y evaluar ambas combinaciones por separado.
 
-
-## 29 de noviembre de 2026 — Selector de siete métodos
-
-- Se recuperan los siete métodos históricos como alternativas independientes del Laboratorio IA.
-- Cada método debe generar dos combinaciones de seis números y exponer explicaciones propias para ambas.
-- El contraste de aciertos debe comparar las dos combinaciones de los siete métodos sobre las mismas fechas.
-- El selector no debe mezclar métodos ni modificar los datos de sorteos.
-
-
-## 8 de diciembre de 2026 — Actualización diaria autorizada
-
-- Se programa el workflow de actualización a las 00:00 hora peninsular, con doble cron UTC y comprobación de `Europe/Madrid` para el cambio de hora.
-- El proceso automático busca huecos desde el 1 de enero de 2026 y consulta SELAE en modo estricto, sin fuentes auxiliares.
-- Los sorteos manuales se conservan; los resultados nuevos se validan, se incorporan sin duplicados y, si cambian los datos, se ejecutan pruebas, construcción y publicación.
-- Los cambios de código y documentación no activan por sí mismos la actualización ni la publicación automática: los eventos `push` y `pull_request` solo validan.
-
-
-## 8 de diciembre de 2026 — Revisión del laboratorio
-
-- Se retira «Azar uniforme» de los métodos disponibles.
-- «Frecuencia acumulada» pasa a calcularse sobre los últimos 30 sorteos, no sobre todo el histórico.
-- «Parejas y estructura» genera dos combinaciones con máximo dos números compartidos y diversidad explícita de estructura.
-
-
-## 9 de diciembre de 2026 — Consenso conjunto de seis métodos
-
-- Se elimina el selector de métodos de la interfaz.
-- Los seis métodos contribuyen con el mismo peso a una puntuación de consenso por número.
-- El motor optimiza dos combinaciones usando consenso, parejas y estructura par/impar y distancias.
-- Las dos combinaciones comparten como máximo dos números.
-- El backtest cronológico evalúa las dos combinaciones finales del consenso; las predicciones individuales se conservan para auditoría interna.
-- No se garantiza un mínimo de aciertos ni premios.
-
-
-## 9 de diciembre de 2026 — Consenso conjunto de seis métodos
-
-- Se elimina el selector de métodos de la interfaz.
-- Los seis métodos contribuyen con el mismo peso a una puntuación de consenso por número.
-- El motor optimiza dos combinaciones usando consenso, parejas y estructura par/impar y distancias.
-- Las dos combinaciones comparten como máximo dos números.
-- El backtest cronológico evalúa las dos combinaciones finales del consenso; las predicciones individuales se conservan para auditoría interna.
-- No se garantiza un mínimo de aciertos ni premios.
+## 10 de diciembre de 2026 — Diagnóstico de la actualización automática
+- Se localizó y revisó el repositorio y la documentación principal antes de proponer cambios.
+- El workflow `.github/workflows/update.yml` contiene los dos cron UTC necesarios para ejecutar a medianoche de Europe/Madrid: 23:00 UTC en invierno y 22:00 UTC en verano. El control horario identificó correctamente el disparo de invierno.
+- La ejecución programada #753, iniciada el 10-12-2026 a las 11:00 UTC, terminó con error en el paso «Completar sorteos faltantes consultando SELAE».
+- El log identifica el sorteo pendiente del 9-12-2026 y el error `SELAE no ha devuelto una combinación reconocible`.
+- Al fallar ese paso, las pruebas, la construcción y la publicación quedaron omitidas. El histórico sigue con 342 sorteos y fecha máxima 8-12-2026.
+- Diagnóstico: el cron está activo; la causa inmediata del bloqueo es que la respuesta de SELAE no coincide con el patrón que reconoce `normalize_widget()` en `scripts/update_data.py`.
+- Próxima tarea técnica: inspeccionar la respuesta real de SELAE y adaptar el parser con pruebas de regresión, sin recurrir a fuentes alternativas en el modo programado ni sobrescribir resultados manuales.
