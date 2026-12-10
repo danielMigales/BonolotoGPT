@@ -12,11 +12,11 @@ Aplicación web en español para consultar los últimos sorteos de Bonoloto y el
 
 ## Consenso del laboratorio
 
-El Laboratorio IA ya no requiere elegir un método. Los seis métodos trabajan simultáneamente: Frecuencia acumulada (últimos 30 sorteos), Frecuencia reciente (últimos siete), Recencia ponderada, Parejas y estructura, Bayes regularizado y Markov regularizado.
+El Laboratorio IA genera **una única combinación principal** mediante un motor que integra seis señales: Frecuencia acumulada (últimos 30 sorteos), Frecuencia reciente (últimos siete), Recencia ponderada, Parejas y estructura, Bayes regularizado y Markov regularizado.
 
-Cada método aporta el mismo peso al consenso. El motor agrega sus votos, evalúa los 24 números con mayor respaldo y combina la señal de consenso con coapariciones de parejas, distribución par/impar y distancias entre números. Presenta dos combinaciones de seis números que comparten como máximo dos números, junto con la explicación del respaldo de cada selección.
+Los seis métodos producen rankings y propuestas independientes. El motor unifica sus votos, da más peso a los números respaldados por varias señales y calibra dinámicamente la contribución de cada método usando únicamente predicciones cronológicas anteriores. La calibración aplica regularización hacia el rendimiento aleatorio teórico para evitar que unas pocas observaciones disparen el peso de un método. Después evalúa combinaciones de seis números dentro del grupo de 24 con mayor consenso e incorpora señales moderadas de parejas, paridad y distancias.
 
-El backtest es cronológico: cada predicción usa únicamente sorteos anteriores al que evalúa. Sus resultados son descriptivos y no garantizan premios ni demuestran capacidad predictiva.
+El backtesting evalúa las últimas 60 predicciones disponibles; cada una se calcula exclusivamente con sorteos anteriores. El histórico de evaluación se amplía respecto a la versión anterior para que la calibración no dependa de solo cinco fechas. Los resultados son descriptivos: ningún algoritmo puede garantizar tres aciertos ni predecir un sorteo aleatorio.
 
 ## Archivos principales
 
