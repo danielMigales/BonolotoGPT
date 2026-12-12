@@ -26,28 +26,50 @@ def official_url(day):
 
 
 def normalize_widget(day, body):
-    """Extrae y valida los seis números de la página oficial de resultados de SELAE."""
+    """Extrae los seis números y los premios de la ficha oficial de SELAE."""
     text = html.unescape(body)
     text = re.sub(r'<[^>]+>', ' ', text)
-    text = re.sub(r'\s+', ' ', text).strip()
+    text = re.sub(r'\\s+', ' ', text).strip()
 
-    n = r'(\d{1,2})'
-    # Admite números separados por guiones, espacios o comas, y campos extra
-    # en formato C(34)/R(4) o con etiquetas completas de premio.
-    sep = r'(?:\s*[-–,;|·]\s*|\s+)'
-    pattern = (
-        n + sep + n + sep + n + sep + n + sep + n + sep + n
-        + r'\s*(?:Complementario\s*:?\s*(?:C\s*:?\s*)?|C\s*:?\s*)\(?\s*(\d{1,2})\s*\)?'
-        + r'\s*(?:Reintegro\s*:?\s*(?:R\s*:?\s*)?|R\s*:?\s*)\(?\s*(\d)\s*\)?'
+    # SELAE presenta la combinación en el párrafo que sigue a «combinación ganadora».
+    # Se limita la búsqueda a ese bloque para no confundir cifras de la fecha o del menú.
+    anchor = re.search(
+        r'combinaci[oó]n ganadora[^:]{0,180}:?\\s*(.{0,420})',
+        text,
+        flags=re.IGNORECASE,
     )
-    match = re.search(pattern, text, flags=re.IGNORECASE)
-    if not match:
-        raise ValueError(f'SELAE no ha devuelto una combinación reconocible para {day}')
+    if not anchor:
+        raise ValueError(f'SELAE no ha publicado el bloque de combinación ganadora para {day}')
+    block = anchor.group(1)
+    number = r'(\\d{1,2})'
+    separator = r'(?:\\s*[-–,;|·]\\s*|\\s+)'
+    combination = re.search(
+        number + separator + number + separator + number + separator
+        + number + separator + number + separator + number,
+        block,
+    )
+    if not combination:
+        raise ValueError(f'SELAE no ha devuelto seis números reconocibles para {day}')
 
-    values = list(map(int, match.groups()))
-    nums, complementario, reintegro = values[:6], values[6], values[7]
-    if (len(set(nums)) != 6 or not all(1 <= value <= 49 for value in nums)
-            or not 1 <= complementario <= 49 or complementario in nums
+    numbers = list(map(int, combination.groups()))
+    tail = block[combination.end():]
+    complement_match = re.search(
+        r'(?:Complementario\\s*:?\\s*(?:C\\s*:?\\s*)?|(?<!\\w)C\\s*:?\\s*)\\(?\\s*(\\d{1,2})\\s*\\)?',
+        tail,
+        flags=re.IGNORECASE,
+    )
+    reintegro_match = re.search(
+        r'(?:Reintegro\\s*:?\\s*(?:R\\s*:?\\s*)?|(?<!\\w)R\\s*:?\\s*)\\(?\\s*(\\d)\\s*\\)?',
+        tail,
+        flags=re.IGNORECASE,
+    )
+    if not complement_match or not reintegro_match:
+        raise ValueError(f'SELAE no ha devuelto complementario y reintegro reconocibles para {day}')
+
+    complementario = int(complement_match.group(1))
+    reintegro = int(reintegro_match.group(1))
+    if (len(set(numbers)) != 6 or not all(1 <= value <= 49 for value in numbers)
+            or not 1 <= complementario <= 49 or complementario in numbers
             or not 0 <= reintegro <= 9):
         raise ValueError(f'Combinación oficial inválida para {day}')
 
@@ -57,12 +79,11 @@ def normalize_widget(day, body):
     return {
         'id': 'BONO-' + date.strftime('%Y%m%d'),
         'date': date.isoformat(),
-        'numbers': sorted(nums),
+        'numbers': sorted(numbers),
         'source': official_url(day),
         'complementario': complementario,
         'reintegro': reintegro,
     }
-
 
 def expected_dates(end, start=dt.date(2026, 1, 1)):
     """Calendario real de sorteos según las etapas históricas de Bonoloto."""
