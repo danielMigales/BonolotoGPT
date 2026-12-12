@@ -43,3 +43,12 @@
 - Al fallar ese paso, las pruebas, la construcción y la publicación quedaron omitidas. El histórico sigue con 342 sorteos y fecha máxima 8-12-2026.
 - Diagnóstico: el cron está activo; la causa inmediata del bloqueo es que la respuesta de SELAE no coincide con el patrón que reconoce `normalize_widget()` en `scripts/update_data.py`.
 - Próxima tarea técnica: inspeccionar la respuesta real de SELAE y adaptar el parser con pruebas de regresión, sin recurrir a fuentes alternativas en el modo programado ni sobrescribir resultados manuales.
+
+
+## 12 de diciembre de 2026 — Consenso 8.1.0 y recuperación de publicación
+- Se corrigió el agregador: los seis métodos aportan el mismo peso; la puntuación combina el ranking Borda completo (80 %) y los votos de las dos propuestas (20 %).
+- Se mantiene el conjunto de seis señales y se generan dos combinaciones de seis números con un máximo de dos compartidos.
+- Se corrigió el parser de SELAE para reconocer la ficha oficial actual y conservar compatibilidad con el formato anterior del widget; se añadieron pruebas de regresión.
+- Se configuró la ejecución diaria a medianoche de Europe/Madrid con dos cron UTC y una compuerta horaria para evitar ejecuciones duplicadas por el cambio CET/CEST. La ejecución programada sigue siendo SELAE-only y no publica cuando no hay cambios.
+- La validación remota de la versión 8.1.0 terminó correctamente: compilación, validador de artefactos, pruebas Node/Python y despliegue de GitHub Pages (workflow run 663).
+- El artefacto publicado contiene 345 sorteos hasta 2026-12-11, las dos combinaciones para 2026-12-12 y seis pesos iguales. El backtest cronológico de 60 predicciones queda registrado como descriptivo.
