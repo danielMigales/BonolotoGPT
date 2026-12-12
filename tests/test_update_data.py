@@ -131,6 +131,20 @@ class UpdateDataScheduleTests(unittest.TestCase):
         )
         self.assertEqual(record['numbers'], [18, 32, 37, 38, 42, 49])
 
+
+    def test_parses_official_selae_result_page_with_full_labels(self):
+        body = (
+            '<h1>BonoLoto: resultados del 10 de diciembre de 2026</h1>'
+            '<p>En el sorteo de BonoLoto del 10 de diciembre de 2026, '
+            'la combinación ganadora ha correspondido a los siguientes números:</p>'
+            '<p>01 - 03 - 04 - 12 - 25 - 31 '
+            'Complementario: C(40) Reintegro: R(9)</p>'
+        )
+        row = normalize_widget('2026-12-10', body)
+        self.assertEqual(row['numbers'], [1, 3, 4, 12, 25, 31])
+        self.assertEqual(row['complementario'], 40)
+        self.assertEqual(row['reintegro'], 9)
+
     def test_rejects_unrecognized_or_invalid_official_result(self):
         with self.assertRaisesRegex(ValueError, 'combinación reconocible'):
             normalize_widget('2026-10-14', '<p>Resultados pendientes</p>')
