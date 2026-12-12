@@ -1,6 +1,8 @@
 name: Actualizar y validar BonolotoGPT
 on:
   workflow_dispatch:
+  issues:
+    types: [opened]
 permissions:
   contents: write
   pages: write
@@ -10,63 +12,32 @@ concurrency:
   cancel-in-progress: false
 jobs:
   validate-and-update:
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == 'danielMigales' && startsWith(github.event.issue.title, '[ACTUALIZAR HISTÓRICO BONOLOTO]'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Identificar el disparo de medianoche peninsular
-        id: schedule_gate
-        if: github.event_name == 'schedule'
-        env:
-          SCHEDULE_CRON: ${{ github.event.schedule }}
-        run: |
-          # GitHub Actions puede retrasar los eventos schedule. No se debe
-          # descartar una ejecución válida por mirar la hora REAL del runner.
-          # Se identifica cuál de los dos cron corresponde al huso vigente.
-          OFFSET="$(TZ=Europe/Madrid date +'%z')"
-          case "$OFFSET" in
-            +0100) EXPECTED_CRON='0 23 * * *' ;;
-            +0200) EXPECTED_CRON='0 22 * * *' ;;
-            *)
-              echo "Huso horario inesperado para Europe/Madrid: $OFFSET"
-              exit 1
-              ;;
-          esac
-          if [ "$SCHEDULE_CRON" = "$EXPECTED_CRON" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Disparo correcto para Europe/Madrid ($OFFSET); se ejecutará la actualización aunque GitHub haya retrasado el inicio."
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Disparo alternativo ($SCHEDULE_CRON); el cron correcto para Europe/Madrid ($OFFSET) es $EXPECTED_CRON."
-          fi
       - name: Obtener código
-        if: github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true'
         uses: actions/checkout@v7
       - name: Configurar Python
-        if: github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true'
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Configurar Node.js
-        if: github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Completar sorteos faltantes consultando SELAE
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.schedule_gate.outputs.run == 'true')
         env:
           BONOLOTO_SELAE_ONLY: '1'
         run: python scripts/update_data.py
       - name: Ejecutar pruebas
-        if: github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true'
         run: npm test
       - name: Construir y validar la web
-        if: github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true'
         run: npm run build
       - name: Guardar histórico y archivos generados
         id: commit
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.schedule_gate.outputs.run == 'true')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
