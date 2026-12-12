@@ -1,6 +1,9 @@
 name: Actualizar y validar BonolotoGPT
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 22 * * *'
+    - cron: '0 23 * * *'
   issues:
     types: [opened]
 permissions:
@@ -12,31 +15,49 @@ concurrency:
   cancel-in-progress: false
 jobs:
   validate-and-update:
-    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == 'danielMigales' && startsWith(github.event.issue.title, '[ACTUALIZAR HISTÓRICO BONOLOTO]'))
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'issues' && github.event.issue.user.login == 'danielMigales' && startsWith(github.event.issue.title, '[ACTUALIZAR HISTÓRICO BONOLOTO]'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Comprobar medianoche de Europe/Madrid
+        id: schedule-gate
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(TZ=Europe/Madrid date +%H)" = "00" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Este disparo UTC no corresponde a medianoche peninsular; se omite."
+          fi
       - name: Obtener código
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         uses: actions/checkout@v7
       - name: Configurar Python
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Configurar Node.js
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Completar sorteos faltantes consultando SELAE
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         env:
           BONOLOTO_SELAE_ONLY: '1'
         run: python scripts/update_data.py
       - name: Ejecutar pruebas
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         run: npm test
       - name: Construir y validar la web
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         run: npm run build
       - name: Guardar histórico y archivos generados
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         id: commit
         run: |
           git config user.name "github-actions[bot]"
@@ -51,16 +72,19 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Configurar GitHub Pages
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         if: steps.commit.outputs.changed == 'true'
         uses: actions/configure-pages@v6
         with:
           enablement: true
       - name: Preparar archivos públicos
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         if: steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
       - name: Publicar web actualizada
+        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
         if: steps.commit.outputs.changed == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
