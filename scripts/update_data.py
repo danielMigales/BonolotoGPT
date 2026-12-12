@@ -29,20 +29,20 @@ def normalize_widget(day, body):
     """Extrae los seis números y los premios de la ficha oficial de SELAE."""
     text = html.unescape(body)
     text = re.sub(r'<[^>]+>', ' ', text)
-    text = re.sub(r'\\s+', ' ', text).strip()
+    text = re.sub(r'\s+', ' ', text).strip()
 
     # SELAE presenta la combinación en el párrafo que sigue a «combinación ganadora».
     # Se limita la búsqueda a ese bloque para no confundir cifras de la fecha o del menú.
     anchor = re.search(
-        r'combinaci[oó]n ganadora[^:]{0,180}:?\\s*(.{0,420})',
+        r'combinaci[oó]n ganadora[^:]{0,180}:?\s*(.{0,420})',
         text,
         flags=re.IGNORECASE,
     )
     if not anchor:
         raise ValueError(f'SELAE no ha publicado el bloque de combinación ganadora para {day}')
     block = anchor.group(1)
-    number = r'(\\d{1,2})'
-    separator = r'(?:\\s*[-–,;|·]\\s*|\\s+)'
+    number = r'(\d{1,2})'
+    separator = r'(?:\s*[-–,;|·]\s*|\s+)'
     combination = re.search(
         number + separator + number + separator + number + separator
         + number + separator + number + separator + number,
@@ -54,12 +54,12 @@ def normalize_widget(day, body):
     numbers = list(map(int, combination.groups()))
     tail = block[combination.end():]
     complement_match = re.search(
-        r'(?:Complementario\\s*:?\\s*(?:C\\s*:?\\s*)?|(?<!\\w)C\\s*:?\\s*)\\(?\\s*(\\d{1,2})\\s*\\)?',
+        r'(?:Complementario\s*:?\s*(?:C\s*:?\s*)?|(?<!\w)C\s*:?\s*)\(?\s*(\d{1,2})\s*\)?',
         tail,
         flags=re.IGNORECASE,
     )
     reintegro_match = re.search(
-        r'(?:Reintegro\\s*:?\\s*(?:R\\s*:?\\s*)?|(?<!\\w)R\\s*:?\\s*)\\(?\\s*(\\d)\\s*\\)?',
+        r'(?:Reintegro\s*:?\s*(?:R\s*:?\s*)?|(?<!\w)R\s*:?\s*)\(?\s*(\d)\s*\)?',
         tail,
         flags=re.IGNORECASE,
     )
@@ -84,6 +84,7 @@ def normalize_widget(day, body):
         'complementario': complementario,
         'reintegro': reintegro,
     }
+
 
 def expected_dates(end, start=dt.date(2026, 1, 1)):
     """Calendario real de sorteos según las etapas históricas de Bonoloto."""
