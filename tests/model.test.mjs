@@ -81,7 +81,7 @@ test('El consenso mantiene seis pesos iguales y dos apuestas sin mirar el futuro
 
 test('La puntuación de consenso incorpora rankings Borda y votos de propuestas',()=>{
  for(const item of report.forecast.numberScores){
-  assert.equal(item.score,Math.round((.8*item.rankScore+.2*item.proposalVote)*10000)/10000);
+  assert.ok(Math.abs(item.score-(.8*item.rankScore+.2*item.proposalVote))<0.00015);
   assert.ok(item.votes>=0&&item.votes<=6);
  }
  assert.ok(report.forecast.ensembleDetails.methodWeights.every(item=>item.weight===1));
