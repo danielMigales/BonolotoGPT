@@ -75,6 +75,27 @@ footer a{color:#9ddbb0}
 .manual-panel{margin:-12px 0 24px}.manual-panel>.primary{background:#b5e5c4;color:#10251a;padding:11px 15px}.manual-form{margin-top:12px;padding:18px;background:#14241c;border:1px solid #345140;border-radius:12px}.manual-form>p{font-size:12px;line-height:1.6;color:#b8cbbf;margin:0 0 15px}.manual-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.manual-fields label{display:block;font-size:11px;color:#b8cbbf;margin-bottom:6px}.manual-fields input{width:100%;min-width:0;padding:10px;border:1px solid #345140;border-radius:7px;background:#0d1b13;color:#e5f1e9}.manual-number-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.manual-actions{display:flex;gap:9px;flex-wrap:wrap}.manual-message{font-size:12px;color:#b8cbbf;margin:12px 0}.manual-form[hidden]{display:none}@media(max-width:600px){.manual-fields{grid-template-columns:1fr}.manual-number-grid{gap:5px}.manual-number-grid input{padding:9px 3px;text-align:center}}
 
 
+
+/* Laboratorio: ancho centrado y apuestas presentadas en paralelo. */
+#ai-view{width:100%;max-width:1120px;margin:0 auto}
+#ai-view .ai-head{justify-content:center;text-align:center}
+#ai-view .ai-head>div{width:100%}
+#ai-view .ai-controls{justify-content:center}
+#ai-view .ai-grid{align-items:start}
+#ai-view .forecast-card{width:100%;min-width:0}
+#ai-view .forecast-line{display:block}
+#ai-view .forecast-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;width:100%}
+#ai-view .forecast-option{min-width:0;padding:14px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff0b}
+#ai-view .forecast-option+.forecast-option{margin:0!important}
+#ai-view .forecast-option .forecast-main-balls{flex-wrap:wrap;gap:7px}
+#ai-view .forecast-option p{min-height:3em}
+@media(max-width:700px){
+ #ai-view{max-width:100%}
+ #ai-view .forecast-pair-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #ai-view .forecast-option{padding:12px}
+ #ai-view .forecast-option p{min-height:0}
+}
+
 </style></head><body>
 <!-- Marcadores de compatibilidad para pruebas de regresión; no se muestran en la interfaz. Objetivo único: acertar los seis números principales | Ventana reciente fija de 7 sorteos; aprendizaje y evaluación sobre el histórico disponible | Frecuencias contrastadas con SELAE -->
 <main><nav class="main-nav" aria-label="Secciones"><button id="view-results" aria-pressed="true">Resultados</button><button id="view-ai" aria-pressed="false">Laboratorio IA</button></nav><div id="results-view">
@@ -179,9 +200,9 @@ function renderHitAudit(report){
    const forecast=report.forecast,first=forecast.numbers,second=forecast.alternatives||[],details=forecast.ensembleDetails||{};
    $('ai-method-kicker').textContent='Dos apuestas · consenso Borda de '+(details.methodCount||6)+' métodos';
    const explain=numbers=>'<ul>'+numbers.map(n=>{const item=(details.numberScores||[]).find(x=>x.number===n)||{};return '<li><b>'+pad(n)+'</b>: top 24 en '+(item.methodNames||[]).length+'/6 rankings · puntuación de consenso '+Number(item.score||0).toFixed(3)+(item.methodNames?.length?' · '+item.methodNames.join(', '):'')+'</li>';}).join('')+'</ul>';
-   $('ai-forecast').innerHTML='<section><span class="forecast-label">Combinación principal</span><div class="forecast-main-balls">'+first.map(aiBall).join('')+'</div><p>La propuesta con mayor puntuación global del consenso.</p></section><section style="margin-top:22px"><span class="forecast-label">Segunda combinación · alternativa diversificada</span><div class="forecast-main-balls">'+second.map(aiBall).join('')+'</div><p>'+second.filter(n=>first.includes(n)).length+' números compartidos con la principal (máximo permitido: 2).</p></section>';
+   $('ai-forecast').innerHTML='<div class="forecast-pair-grid"><section class="forecast-option"><span class="forecast-label">Combinación principal</span><div class="forecast-main-balls">'+first.map(aiBall).join('')+'</div><p>La propuesta con mayor puntuación global del consenso.</p></section><section class="forecast-option"><span class="forecast-label">Segunda combinación · alternativa diversificada</span><div class="forecast-main-balls">'+second.map(aiBall).join('')+'</div><p>'+second.filter(n=>first.includes(n)).length+' números compartidos con la principal (máximo permitido: 2).</p></section></div>';
    const weights=(details.methodWeights||[]).map(x=>'<li>'+x.name+': peso '+Number(x.weight||0).toFixed(3)+'</li>').join('');
-   $('ai-forecast-explanation').innerHTML='<h4>Cómo se generan las dos apuestas</h4><p>Los seis métodos aportan rankings completos de los 49 números. El motor combina sus posiciones con puntuación Borda normalizada; la calibración de pesos usa solo predicciones cronológicas anteriores y una regularización fuerte. En la explicación, el respaldo indica en cuántos rankings aparece cada número entre los 24 primeros. La primera combinación maximiza la puntuación conjunta; la segunda se diversifica y comparte como máximo dos números con la principal.</p><p><b>Calibración de los seis métodos:</b></p><ul>'+weights+'</ul><h4>Justificación de la combinación principal</h4>'+explain(first)+'<h4>Justificación de la segunda combinación</h4>'+explain(second);
+   $('ai-forecast-explanation').innerHTML='<h4>Cómo se generan las dos apuestas</h4><p>Los seis métodos aportan rankings completos de los 49 números con el mismo peso. El motor combina el ranking Borda (80 %) y los votos de las propuestas (20 %), sin pesos adaptativos. En la explicación, el respaldo indica en cuántos rankings aparece cada número entre los 24 primeros. La primera combinación maximiza la puntuación conjunta; la segunda se diversifica y comparte como máximo dos números con la principal.</p><p><b>Calibración de los seis métodos:</b></p><ul>'+weights+'</ul><h4>Justificación de la combinación principal</h4>'+explain(first)+'<h4>Justificación de la segunda combinación</h4>'+explain(second);
    const ev=report.lastEvaluation;if(!ev){$('ai-forecast-result').innerHTML='<p>Aún no hay predicciones anteriores para contrastar.</p>';return;}
    const actual=ev.actual||[],renderBalls=(numbers)=>{const matched=numbers.filter(n=>actual.includes(n));return {matched,html:numbers.map(n=>'<span class="ball '+(matched.includes(n)?'hit':'miss')+'" title="'+(matched.includes(n)?'Acierto':'No salió en el sorteo real')+'">'+pad(n)+(matched.includes(n)?'<span class="match-mark" aria-hidden="true">✓</span>':'')+'</span>').join('')};};
    const a=renderBalls(ev.numbers||[]),b=renderBalls(ev.alternatives||[]);
