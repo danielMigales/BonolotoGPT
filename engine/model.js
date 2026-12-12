@@ -1,4 +1,4 @@
-// BonolotoGPT: consenso adaptativo de seis métodos para dos combinaciones.
+// BonolotoGPT: consenso equilibrado de seis métodos para dos combinaciones.
 export const MODEL_VERSION='8.1.0';
 export const PAIR_HISTORY_START='2026-01-01';
 export const FREQUENCY_WINDOW=30;
