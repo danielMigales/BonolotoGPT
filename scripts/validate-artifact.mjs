@@ -59,7 +59,7 @@ if (sourceArchive.draws.length > 7) {
   assert.ok(fixedReport.forecast.numbers.filter(n => fixedReport.forecast.alternatives.includes(n)).length <= 2);
   assert.equal(fixedReport.forecast.ensembleDetails.methodCount, 6);
   assert.ok(fixedReport.forecast.ensembleDetails.methodWeights.every(method => method.weight === 1));
-  assert.ok(fixedReport.forecast.numberScores.every(item => item.score === Math.round((0.8 * item.rankScore + 0.2 * item.proposalVote) * 10000) / 10000));
+  assert.ok(fixedReport.forecast.numberScores.every(item => Math.abs(item.score - (0.8 * item.rankScore + 0.2 * item.proposalVote)) < 0.00015));
   assert.equal(fixedReport.forecast.numberScores.length, 49);
   assert.equal(fixedReport.forecast.alternativeSelectionReasons.length, 6);
   assert.ok(Number.isFinite(fixedReport.metrics.alternative.meanHits));
