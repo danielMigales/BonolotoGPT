@@ -38,9 +38,8 @@ def normalize_widget(day, body):
         text,
         flags=re.IGNORECASE,
     )
-    if not anchor:
-        raise ValueError(f'SELAE no ha publicado el bloque de combinación ganadora para {day}')
-    block = anchor.group(1)
+    # Mantiene compatibilidad con el widget antiguo, que entrega la combinación sin ese encabezado.
+    block = anchor.group(1) if anchor else text
     number = r'(\d{1,2})'
     separator = r'(?:\s*[-–,;|·]\s*|\s+)'
     combination = re.search(
@@ -49,7 +48,7 @@ def normalize_widget(day, body):
         block,
     )
     if not combination:
-        raise ValueError(f'SELAE no ha devuelto seis números reconocibles para {day}')
+        raise ValueError(f'SELAE no ha devuelto una combinación reconocible de seis números para {day}')
 
     numbers = list(map(int, combination.groups()))
     tail = block[combination.end():]
