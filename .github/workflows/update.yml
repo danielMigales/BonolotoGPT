@@ -76,13 +76,11 @@ jobs:
         with:
           enablement: true
       - name: Preparar archivos públicos
-        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
-        if: steps.commit.outputs.changed == 'true'
+        if: (github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true') && steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
       - name: Publicar web actualizada
-        if: github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true'
-        if: steps.commit.outputs.changed == 'true'
+        if: (github.event_name != 'schedule' || steps.schedule-gate.outputs.run == 'true') && steps.commit.outputs.changed == 'true'
         id: deployment
         uses: actions/deploy-pages@v5
