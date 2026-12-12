@@ -20,7 +20,7 @@ La Bonoloto es aleatoria. No se promete capacidad predictiva ni se presenta el a
 
 ## Estado
 
-El modelo activo utiliza parejas habituales: suma las frecuencias de las 15 parejas de cada combinación con los sorteos desde el 1 de enero de 2026. La primera maximiza la puntuación; la segunda aplica el mismo criterio con un máximo de tres números compartidos. Ambas se explican y se evalúan por separado.
+El motor activo es el consenso 8.1.0 de seis métodos simultáneos con el mismo peso. Combina el ranking Borda completo de los 49 números (80 %) con los votos de las dos propuestas de cada método (20 %), y añade señales moderadas de parejas, paridad y distancias. Genera dos combinaciones de seis números y limita a dos los números compartidos. El backtesting es cronológico y evalúa ambas por separado; no promete un mínimo de aciertos.
 
 
 ## DECISIONES VIGENTES CONFIRMADAS POR EL PROPIETARIO — 24-11-2026
