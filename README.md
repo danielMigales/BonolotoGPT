@@ -14,7 +14,7 @@ Aplicación web en español para consultar los últimos sorteos de Bonoloto y el
 
 El Laboratorio IA genera **dos combinaciones**: una principal y una segunda alternativa diversificada mediante un motor que integra seis señales: Frecuencia acumulada (últimos 30 sorteos), Frecuencia reciente (últimos siete), Recencia ponderada, Parejas y estructura, Bayes regularizado y Markov regularizado.
 
-Los seis métodos producen rankings y propuestas independientes. El motor agrega los rankings completos de los 49 números mediante una puntuación Borda normalizada, en vez de limitarse a contar votos de los doce primeros de cada método. La calibración de pesos usa solo predicciones cronológicas anteriores y una regularización reforzada para reducir el sobreajuste a rachas cortas. Después evalúa combinaciones de seis números dentro del grupo de 24 con mayor consenso e incorpora señales moderadas de parejas, paridad y distancias. La primera maximiza la puntuación conjunta; la segunda se selecciona entre las propuestas restantes para diversificar, compartiendo como máximo dos números con la principal. El backtesting mide ambas por separado.
+Los seis métodos producen rankings y propuestas independientes. El motor agrega los rankings completos de los 49 números mediante una puntuación Borda normalizada, en vez de limitarse a contar votos de los doce primeros de cada método. Los seis métodos tienen el mismo peso. El consenso combina el ranking completo de los 49 números (80 %) con los votos de las dos propuestas de cada método (20 %), sin calibrar pesos a partir de los resultados futuros. Después evalúa combinaciones de seis números dentro del grupo de 24 con mayor consenso e incorpora señales moderadas de parejas, paridad y distancias. La primera maximiza la puntuación conjunta; la segunda se selecciona entre las propuestas restantes para diversificar, compartiendo como máximo dos números con la principal. El backtesting mide ambas por separado.
 
 El backtesting evalúa las últimas 60 predicciones disponibles; cada una se calcula exclusivamente con sorteos anteriores. El agregador Borda conserva la posición de cada número en los seis rankings, por lo que aprovecha la información completa de cada método y no solo su corte entre los seis primeros y los seis siguientes. El histórico de evaluación se amplía respecto a la versión anterior para que la calibración no dependa de solo cinco fechas. Los resultados son descriptivos: ningún algoritmo puede garantizar tres aciertos ni predecir un sorteo aleatorio.
 
@@ -36,6 +36,6 @@ Requiere Node.js 22+ y Python 3.12+. Ejecuta `python scripts/update_data.py`, `n
 
 Repositorio: https://github.com/danielMigales/BonolotoGPT
 
-La actualización del histórico y la publicación se ejecutan manualmente cuando se solicitan. No hay programación diaria ni publicación automática por cada cambio en `main`.
+La actualización del histórico está programada diariamente a las 00:00 de `Europe/Madrid`, consultando exclusivamente SELAE. Si la fuente oficial no confirma un resultado, la ejecución falla y conserva los datos anteriores. También se conserva la actualización manual. La publicación no se dispara por cada cambio en `main`: solo tras una actualización diaria válida con cambios o mediante publicación manual.
 
 Nunca se inventan resultados ni se rellenan datos ausentes con ejemplos.
