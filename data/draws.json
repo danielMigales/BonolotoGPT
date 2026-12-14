@@ -3,9 +3,39 @@
   "startDate": "2026-01-01",
   "source": "SELAE",
   "importSource": "https://lotoideas.com/bonoloto-resultados-historicos-de-todos-los-sorteos/",
-  "checkedAt": "2026-12-12T20:56:49.193444+00:00",
-  "latestDate": "2026-12-11",
+  "checkedAt": "2026-12-14T19:53:13.220Z",
+  "latestDate": "2026-12-13",
   "draws": [
+    {
+      "id": "BONO-20261213",
+      "date": "2026-12-13",
+      "numbers": [
+        3,
+        19,
+        25,
+        32,
+        35,
+        39
+      ],
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-13-de-diciembre-de-2026",
+      "complementario": 22,
+      "reintegro": 3
+    },
+    {
+      "id": "BONO-20261212",
+      "date": "2026-12-12",
+      "numbers": [
+        2,
+        6,
+        25,
+        36,
+        39,
+        44
+      ],
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-12-de-diciembre-de-2026",
+      "complementario": 5,
+      "reintegro": 2
+    },
     {
       "id": "BONO-20261211",
       "date": "2026-12-11",
