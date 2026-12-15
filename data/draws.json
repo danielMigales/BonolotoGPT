@@ -3,9 +3,24 @@
   "startDate": "2026-01-01",
   "source": "SELAE",
   "importSource": "https://lotoideas.com/bonoloto-resultados-historicos-de-todos-los-sorteos/",
-  "checkedAt": "2026-12-14T19:53:13.220Z",
-  "latestDate": "2026-12-13",
+  "checkedAt": "2026-12-15T00:00:00.000Z",
+  "latestDate": "2026-12-14",
   "draws": [
+    {
+      "id": "BONO-20261214",
+      "date": "2026-12-14",
+      "numbers": [
+        11,
+        18,
+        25,
+        31,
+        40,
+        49
+      ],
+      "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados/bonoloto-resultados-del-14-de-diciembre-de-2026",
+      "complementario": 20,
+      "reintegro": 6
+    },
     {
       "id": "BONO-20261213",
       "date": "2026-12-13",
