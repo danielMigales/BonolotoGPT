@@ -59,3 +59,13 @@ test('El laboratorio presenta un consenso conjunto y elimina el selector de mét
  assert.match(html,/methodCount/);
  assert.match(html,/id="recent-repetitions-card"/);
 });
+
+test('El seguimiento muestra el historial de las dos combinaciones y sus aciertos reales',async()=>{
+ const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
+ assert.match(html,/Historial de combinaciones y aciertos/);
+ assert.match(html,/id="hit-audit-history"/);
+ assert.match(html,/row\.predictedAlternatives/);
+ assert.match(html,/row\.actual/);
+ assert.match(html,/rows\.slice\(\)\.reverse\(\)/);
+ assert.match(html,/Historial retrospectivo/);
+});
