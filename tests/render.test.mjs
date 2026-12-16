@@ -36,7 +36,7 @@ test('La interfaz permite introducir resultados manualmente',async()=>{
 test('La interfaz no muestra controles de recarga manual',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  assert.doesNotMatch(html,/Recargar|force-update|id="refresh"|forceRefresh/);
- assert.match(html,/La actualización automática volverá a intentarlo/);
+ assert.match(html,/Inténtalo de nuevo más tarde/);
 });
 test('El listado reciente muestra diez sorteos y el histórico mantiene cinco por página',async()=>{
  const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
