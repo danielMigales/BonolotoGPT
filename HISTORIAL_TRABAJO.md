@@ -8,8 +8,8 @@
 - Las dos combinaciones se generan, explican y evalúan por separado y tienen la misma importancia.
 - El histórico operativo comienza el 1 de enero de 2026 y conserva la procedencia de los resultados.
 - El Laboratorio IA utiliza un consenso simultáneo de seis métodos con el mismo peso.
-- La actualización automática diaria a las 00:00 de Europe/Madrid está autorizada desde el 8 de diciembre de 2026.
-- La ejecución programada consulta exclusivamente SELAE; si no confirma un resultado, falla y conserva el histórico anterior.
+- Desde el 16 de diciembre de 2026, el propietario ha cancelado las actualizaciones programadas: no crear ni reactivar cron.
+- Los resultados se incorporan manualmente cuando el propietario los facilita.
 - Los resultados manuales introducidos por el propietario se consideran válidos y no deben sobrescribirse.
 - No se declara completada una tarea hasta ejecutar las verificaciones necesarias y revisar GitHub Actions.
 
@@ -52,3 +52,4 @@
 - Se configuró la ejecución diaria a medianoche de Europe/Madrid con dos cron UTC y una compuerta horaria para evitar ejecuciones duplicadas por el cambio CET/CEST. La ejecución programada sigue siendo SELAE-only y no publica cuando no hay cambios.
 - La validación remota de la versión 8.1.0 terminó correctamente: compilación, validador de artefactos, pruebas Node/Python y despliegue de GitHub Pages (workflow run 663).
 - El artefacto publicado contiene 345 sorteos hasta 2026-12-11, las dos combinaciones para 2026-12-12 y seis pesos iguales. El backtest cronológico de 60 predicciones queda registrado como descriptivo.
+\n\n## 16 de diciembre de 2026 — Recuperación de GitHub Pages\n- Se identificó que el reintento de publicación fallaba porque encontraba dos artefactos `github-pages` con el mismo nombre.\n- Se asignó un nombre único por ejecución e intento a los artefactos de Pages.\n- Se corrigió `scripts/build.mjs` para combinar el tramo operativo desde 2026 con el archivo público completo, sin truncar los sorteos históricos.\n- Se ajustó `scripts/validate-artifact.mjs` para validar la incorporación del tramo operativo y permitir metadatos históricos adicionales.\n- Resultado del 15-12-2026 conservado: 13, 19, 25, 36, 37, 47; complementario 43; reintegro 2.\n- La ejecución manual de publicación terminó correctamente: workflow run 49840526424. El artefacto publicado contiene 9.479 sorteos hasta 2026-12-15 y el informe 8.1.0 conserva 60 predicciones evaluadas con sus aciertos para las dos combinaciones.\n- No se reactivaron programaciones ni publicación por push a `main`.
