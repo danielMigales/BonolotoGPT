@@ -1,6 +1,6 @@
 # BonolotoGPT · Archivo de sorteos
 
-Aplicación web en español para consultar los últimos sorteos de Bonoloto y el histórico normalizado desde el 1 de enero de 2026.
+Aplicación web en español para consultar los últimos sorteos de Bonoloto y el archivo histórico completo. El laboratorio opera con los sorteos desde el 1 de enero de 2026.
 
 ## Funciones
 
@@ -36,6 +36,6 @@ Requiere Node.js 22+ y Python 3.12+. Ejecuta `python scripts/update_data.py`, `n
 
 Repositorio: https://github.com/danielMigales/BonolotoGPT
 
-La actualización del histórico está programada diariamente a las 00:00 de `Europe/Madrid`, consultando exclusivamente SELAE. Si la fuente oficial no confirma un resultado, la ejecución falla y conserva los datos anteriores. También se conserva la actualización manual. La publicación no se dispara por cada cambio en `main`: solo tras una actualización diaria válida con cambios o mediante publicación manual.
+Los resultados se actualizan manualmente: el propietario puede introducir el sorteo y el proceso lo valida, lo guarda, ejecuta las pruebas, construye la web y publica GitHub Pages. No hay programación diaria ni cron de descarga. La publicación no se dispara por cada cambio en `main`; se realiza mediante una acción manual o al guardar expresamente un resultado. El archivo público conserva el histórico completo y el laboratorio usa el tramo operativo desde el 1 de enero de 2026.
 
 Nunca se inventan resultados ni se rellenan datos ausentes con ejemplos.
