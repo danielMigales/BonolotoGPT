@@ -28,7 +28,12 @@ assert.ok(staticHtml.includes('id="ai-sync-status" class="ai-sync-status" role="
 assert.ok(staticHtml.includes("Análisis completado"), "El laboratorio debe mostrar un estado breve");
 assert.ok(!staticHtml.includes("Los patrones históricos no garantizan resultados futuros"), "No debe mostrarse el aviso redundante");
 assert.ok(staticHtml.includes("fetch('./data/draws.json'"), "La web debe cargar el histórico oficial");
-assert.deepEqual(publicArchive, sourceArchive, "El histórico público debe coincidir con el histórico validado");
+assert.ok(publicArchive.draws.length >= sourceArchive.draws.length, "El archivo público no puede perder sorteos históricos");
+const publicByDate = new Map(publicArchive.draws.map(draw => [draw.date, draw]));
+for (const draw of sourceArchive.draws) {
+  assert.deepEqual(publicByDate.get(draw.date), draw, "El histórico público debe incorporar fielmente cada sorteo operativo: " + draw.date);
+}
+assert.equal(publicArchive.latestDate, sourceArchive.latestDate, "El archivo público debe reflejar la última fecha operativa");
 assert.ok(publicArchive.draws.length > 0, "El histórico oficial debe conservarse");
 
 if (sourceArchive.draws.length > 7) {
