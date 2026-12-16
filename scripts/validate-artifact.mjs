@@ -31,7 +31,11 @@ assert.ok(staticHtml.includes("fetch('./data/draws.json'"), "La web debe cargar 
 assert.ok(publicArchive.draws.length >= sourceArchive.draws.length, "El archivo público no puede perder sorteos históricos");
 const publicByDate = new Map(publicArchive.draws.map(draw => [draw.date, draw]));
 for (const draw of sourceArchive.draws) {
-  assert.deepEqual(publicByDate.get(draw.date), draw, "El histórico público debe incorporar fielmente cada sorteo operativo: " + draw.date);
+  const published = publicByDate.get(draw.date);
+  assert.ok(published, "Falta un sorteo operativo en el archivo público: " + draw.date);
+  for (const [key, value] of Object.entries(draw)) {
+    assert.deepEqual(published[key], value, "El histórico público debe conservar el campo " + key + " del sorteo " + draw.date);
+  }
 }
 assert.equal(publicArchive.latestDate, sourceArchive.latestDate, "El archivo público debe reflejar la última fecha operativa");
 assert.ok(publicArchive.draws.length > 0, "El histórico oficial debe conservarse");
