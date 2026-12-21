@@ -12,8 +12,8 @@ BonolotoGPT es una aplicación web estática para consultar y analizar los sorte
 - No modificar el algoritmo, sus parámetros ni el periodo de datos sin autorización expresa.
 - Los resultados introducidos manualmente por el propietario son válidos y deben conservarse. Nunca deben sobrescribirse al importar resultados.
 - El propietario canceló las actualizaciones automáticas el 16 de diciembre de 2026. No crear ni reactivar cron o descargas programadas.
-- La actualización programada debe ejecutarse a las 00:00 de Europe/Madrid, detectar fechas faltantes desde el 1 de enero de 2026, usar exclusivamente SELAE y fallar sin fuentes auxiliares si SELAE no confirma un resultado.
-- Tras una entrada manual válida, el proceso ejecuta pruebas, construye la web y publica GitHub Pages. No publicar automáticamente por cada cambio en `main`.
+- No existe actualización programada ni cron. Los sorteos se incorporan manualmente cuando el propietario facilita los resultados; no se consultan ni se descargan de forma automática.
+- Tras una entrada manual válida, el proceso ejecuta pruebas, construye la web y publica GitHub Pages. La publicación no se dispara por cada cambio en `main`.
 - Se conserva el mecanismo de actualización manual/local, que puede utilizar los mecanismos auxiliares existentes.
 - La web debe poder cargar aunque haya errores en el histórico o en artefactos de análisis.
 - La prueba de APK Android está descartada como línea activa.
