@@ -1,7 +1,7 @@
 {
-  "amount": 400000,
-  "drawDate": "2026-11-11",
-  "updatedAt": "2026-11-11",
-  "source": "https://lottopark.com/es/reglas/bonoloto",
-  "note": "Estimación orientativa publicada por una fuente externa; el importe definitivo debe confirmarse en SELAE."
+  "amount": null,
+  "drawDate": "2026-12-21",
+  "updatedAt": "2026-12-21",
+  "source": "https://www.loteriasyapuestas.es/es/bonoloto/resultados",
+  "note": "Importe del bote del próximo sorteo pendiente de confirmación oficial por SELAE. No se conserva la estimación externa antigua."
 }
