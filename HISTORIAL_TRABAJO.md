@@ -53,3 +53,11 @@
 - La validación remota de la versión 8.1.0 terminó correctamente: compilación, validador de artefactos, pruebas Node/Python y despliegue de GitHub Pages (workflow run 663).
 - El artefacto publicado contiene 345 sorteos hasta 2026-12-11, las dos combinaciones para 2026-12-12 y seis pesos iguales. El backtest cronológico de 60 predicciones queda registrado como descriptivo.
 \n\n## 16 de diciembre de 2026 — Recuperación de GitHub Pages\n- Se identificó que el reintento de publicación fallaba porque encontraba dos artefactos `github-pages` con el mismo nombre.\n- Se asignó un nombre único por ejecución e intento a los artefactos de Pages.\n- Se corrigió `scripts/build.mjs` para combinar el tramo operativo desde 2026 con el archivo público completo, sin truncar los sorteos históricos.\n- Se ajustó `scripts/validate-artifact.mjs` para validar la incorporación del tramo operativo y permitir metadatos históricos adicionales.\n- Resultado del 15-12-2026 conservado: 13, 19, 25, 36, 37, 47; complementario 43; reintegro 2.\n- La ejecución manual de publicación terminó correctamente: workflow run 49840526424. El artefacto publicado contiene 9.479 sorteos hasta 2026-12-15 y el informe 8.1.0 conserva 60 predicciones evaluadas con sus aciertos para las dos combinaciones.\n- No se reactivaron programaciones ni publicación por push a `main`.
+
+## 27 de diciembre de 2026 — Consenso adaptativo 8.2.0
+
+- Se sustituye el peso fijo de los seis métodos por calibración walk-forward basada en las hasta 30 evaluaciones anteriores, con mínimo de 20.
+- La puntuación de rendimiento combina 70 % de la primera apuesta y 30 % de la segunda; se suaviza con un prior de 30 observaciones y se limita el peso relativo a 0,5–1,5.
+- El consenso mantiene Borda 80 % + votos de propuestas 20 %, las dos apuestas y un máximo de dos números compartidos.
+- La calibración no consulta resultados futuros: para cada predicción solo se utilizan aciertos ya observados.
+- Validación de rendimiento pendiente de completar con `npm test`, `npm run build` y la comparación del artefacto resultante frente al baseline aleatorio.
