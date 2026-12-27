@@ -89,3 +89,4 @@ El motor activo es el consenso 8.1.0 de seis métodos simultáneos con el mismo 
 - Limitar los pesos relativos de cada método entre 0,5 y 1,5 para reducir sobreajuste. El agregador conserva 80 % de ranking Borda y 20 % de votos de propuestas.
 - Mantener las dos apuestas, el máximo de dos números compartidos, el histórico operativo desde el 1 de enero de 2026 y el backtest cronológico sin fuga de información futura.
 - No se garantiza mejora predictiva; comparar siempre el resultado con la referencia aleatoria y no ajustar parámetros mirando los sorteos que se evalúan.
+- Verificación final del 27-12-2026: versión 8.2.0 integrada y publicada; `npm run build`, `npm test` (27 pruebas Node y 32 Python) y GitHub Actions completados correctamente. Backtest de 60 fechas: medias 0,8667 / 0,85 frente a 0,7347 aleatorios; los intervalos bootstrap aún incluyen el baseline.
