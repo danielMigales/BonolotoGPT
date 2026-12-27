@@ -60,4 +60,6 @@
 - La puntuación de rendimiento combina 70 % de la primera apuesta y 30 % de la segunda; se suaviza con un prior de 30 observaciones y se limita el peso relativo a 0,5–1,5.
 - El consenso mantiene Borda 80 % + votos de propuestas 20 %, las dos apuestas y un máximo de dos números compartidos.
 - La calibración no consulta resultados futuros: para cada predicción solo se utilizan aciertos ya observados.
-- Validación de rendimiento pendiente de completar con `npm test`, `npm run build` y la comparación del artefacto resultante frente al baseline aleatorio.
+- Validación completada: `npm run build` y `npm test` correctos (27 pruebas Node y 32 Python); GitHub Actions PR run 52174983047 y publicación run 52175121257 terminaron en éxito.
+- Backtest walk-forward de 60 fechas: media 0,8667 aciertos en la primera apuesta y 0,85 en la segunda, frente a 0,7347 esperados por combinación aleatoria. Los intervalos bootstrap incluyen el baseline; por tanto, el resultado es prometedor pero no demuestra una ventaja estadística.
+- Versión 8.2.0 publicada en GitHub Pages con histórico hasta 2026-12-26. No se modificaron datos ni automatizaciones.
