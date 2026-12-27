@@ -79,3 +79,13 @@ El motor activo es el consenso 8.1.0 de seis métodos simultáneos con el mismo 
 - Por ese fallo no se ejecutaron pruebas, build, commit ni publicación. El archivo `data/draws.json` conserva 342 sorteos y su último resultado es del 08-12-2026.
 - La causa inmediata comprobada es la adquisición/interpretación de la respuesta SELAE, no la ausencia de programación diaria.
 - Próxima intervención: inspeccionar la respuesta real de SELAE y corregir `normalize_widget()` con pruebas de regresión. Mantener el modo programado SELAE-only, conservar los resultados manuales y no usar fuentes auxiliares para sortear el fallo.
+
+
+## DECISIÓN DEL PROPIETARIO — 27-12-2026: CONSENSO ADAPTATIVO 8.2.0
+
+- Sustituir los seis pesos fijos del consenso por pesos adaptativos calculados exclusivamente con evaluaciones walk-forward anteriores.
+- Usar las hasta 30 evaluaciones anteriores; no adaptar hasta disponer de 20.
+- Estimar el rendimiento de cada método combinando sus aciertos de primera y segunda apuesta (70 % / 30 %), con suavizado equivalente a 30 observaciones del baseline teórico de 6/49.
+- Limitar los pesos relativos de cada método entre 0,5 y 1,5 para reducir sobreajuste. El agregador conserva 80 % de ranking Borda y 20 % de votos de propuestas.
+- Mantener las dos apuestas, el máximo de dos números compartidos, el histórico operativo desde el 1 de enero de 2026 y el backtest cronológico sin fuga de información futura.
+- No se garantiza mejora predictiva; comparar siempre el resultado con la referencia aleatoria y no ajustar parámetros mirando los sorteos que se evalúan.
