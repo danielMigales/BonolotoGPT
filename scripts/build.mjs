@@ -59,4 +59,4 @@ if(report.status==='ready'){
   await rm('data/ai-analysis.json',{force:true});
   await rm('data/ai-model.json',{force:true});
 }
-console.log('Generada página estática: '+mergedDraws.length+' sorteos en el archivo público ('+latestDate+'); tramo operativo '+seed.draws.length+' sorteos; dos combinaciones del consenso equilibrado de seis métodos.');
+console.log('Generada página estática: '+mergedDraws.length+' sorteos en el archivo público ('+latestDate+'); tramo operativo '+seed.draws.length+' sorteos; dos combinaciones del consenso adaptativo de seis métodos.');
