@@ -100,3 +100,10 @@ test('La puntuación de consenso incorpora rankings Borda y votos de propuestas'
  }
  assert.ok(report.forecast.ensembleDetails.methodWeights.every(item=>item.weight===1));
 });
+
+test('El backtest calienta los pesos adaptativos con evaluaciones anteriores al tramo mostrado',()=>{
+ const longReport=analyze(draws(100));
+ assert.equal(longReport.rows.length,60);
+ assert.ok(longReport.rows[0].weightsBefore.some(weight=>Math.abs(weight-1)>1e-6));
+ assert.equal(longReport.forecast.methodWeights.length,6);
+});
