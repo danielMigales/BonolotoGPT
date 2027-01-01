@@ -22,6 +22,10 @@
 5. Antes de declarar una tarea terminada, ejecutar `npm test`, `npm run build` y revisar GitHub Actions.
 6. Comunicar con precisión qué se ha cambiado y qué se ha verificado.
 
+## Rendimiento del motor 8.3.0
+
+El backtest publicado evalúa 60 predicciones walk-forward: media de **0,8333** aciertos para la primera combinación y **0,8833** para la segunda, frente a **0,7347** de referencia aleatoria. Los intervalos bootstrap del 95 % incluyen la referencia aleatoria; por tanto, estos datos **no demuestran una ventaja predictiva**.
+
 ## Actualización y publicación: decisión vigente
 
 - Desde el **16-12-2026** el propietario canceló las actualizaciones programadas. **No crear ni reactivar cron, descargas programadas ni publicación automática por push a `main`.**
@@ -32,7 +36,7 @@
 
 ## Verificación más reciente
 
-La mejora 8.3.0 se integró mediante el PR **#88** el 01-01-2027. GitHub Actions **53169067367** completó correctamente `npm run build` y `npm test`. La publicación de GitHub Pages sigue siendo manual y no se ha disparado automáticamente.
+La mejora 8.3.0 se integró mediante el PR **#88** el 01-01-2027. GitHub Actions **53169067367** completó correctamente `npm run build` y `npm test`. La publicación de GitHub Pages sigue siendo manual y no se ha disparado automáticamente. Después, se publicó manualmente mediante el issue **#89**; la ejecución **53169275195** terminó correctamente con build, pruebas y despliegue.
 
 El 01-01-2027 se incorporó el resultado oficial del 31-12-2026. La ejecución manual de GitHub Actions **53167206426** terminó correctamente: importación, pruebas, build y despliegue de GitHub Pages. El issue de entrada quedó cerrado con confirmación de publicación.
 
