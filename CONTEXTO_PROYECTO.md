@@ -90,3 +90,10 @@ El motor activo es el consenso 8.1.0 de seis métodos simultáneos con el mismo 
 - Mantener las dos apuestas, el máximo de dos números compartidos, el histórico operativo desde el 1 de enero de 2026 y el backtest cronológico sin fuga de información futura.
 - No se garantiza mejora predictiva; comparar siempre el resultado con la referencia aleatoria y no ajustar parámetros mirando los sorteos que se evalúan.
 - Verificación final del 27-12-2026: versión 8.2.0 integrada y publicada; `npm run build`, `npm test` (27 pruebas Node y 32 Python) y GitHub Actions completados correctamente. Backtest de 60 fechas: medias 0,8667 / 0,85 frente a 0,7347 aleatorios; los intervalos bootstrap aún incluyen el baseline.
+
+## RECTIFICACIÓN DE CONTINUIDAD — 01-01-2027
+
+- El estado vigente del motor es **8.2.0**, con seis métodos y pesos adaptativos calculados exclusivamente con evaluaciones walk-forward anteriores (hasta 30; mínimo 20; suavizado de 30; límites relativos 0,5–1,5). La descripción inicial que indica 8.1.0 y pesos iguales queda obsoleta; también queda obsoleta la decisión del 09-12-2026 sobre pesos fijos, por la decisión posterior del 27-12-2026.
+- La sección del 08-12-2026 que propone actualización diaria queda expresamente **anulada** por la decisión posterior del propietario del 16-12-2026: no cron, no programación diaria y no publicación automática por cada cambio en `main`. Los resultados se incorporan manualmente y la publicación se hace mediante el flujo manual existente.
+- La interfaz del laboratorio debe describir los pesos adaptativos 8.2.0 y no afirmar que los seis métodos tienen el mismo peso ni que el consenso carece de adaptación.
+- El resultado SELAE del 31-12-2026 se incorpora manualmente: 02, 05, 08, 16, 24, 33; complementario 17; reintegro 4.
