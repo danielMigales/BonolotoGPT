@@ -48,7 +48,7 @@ const publicHistory={
 await writeFile(archivePath,JSON.stringify(publicHistory,null,2)+'\n');
 await cp('data/jackpot.json','public/data/jackpot.json');
 
-const report=analyze(seed.draws,{window:7});
+const report=analyze(seed.draws,{window:15});
 if(report.status==='ready'){
   report.audit=auditBacktest(report.rows);
   await writeFile('public/data/ai-analysis-7.json',JSON.stringify(report));
