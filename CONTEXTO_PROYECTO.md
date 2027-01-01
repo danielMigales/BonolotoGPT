@@ -9,7 +9,7 @@
 - El histórico operativo contiene **365 sorteos**, desde 2026-01-01 hasta 2026-12-31.
 - El último resultado oficial incorporado es el del 31-12-2026: **02, 05, 08, 16, 24, 33**; complementario **17**; reintegro **4**.
 - El archivo público conserva el histórico completo; el laboratorio opera únicamente con sorteos desde 2026-01-01.
-- El motor en desarrollo es **8.3.0**, consenso adaptativo walk-forward de seis métodos. Todas las señales predictivas (frecuencias, recencia, Bayes, Markov y parejas/estructura) usan exclusivamente los últimos 15 sorteos. Las predicciones históricas se entrenan con los 15 sorteos anteriores. Los pesos adaptativos usan hasta 15 evaluaciones previas, exigen 10, se suavizan con un prior de 15 y se limitan entre 0,75 y 1,25. El agregador combina Borda (80 %) y votos de propuestas (20 %).
+- El motor activo es **8.3.0**, consenso adaptativo walk-forward de seis métodos. Todas las señales predictivas (frecuencias, recencia, Bayes, Markov y parejas/estructura) usan exclusivamente los últimos 15 sorteos. Las predicciones históricas se entrenan con los 15 sorteos anteriores. Los pesos adaptativos usan hasta 15 evaluaciones previas, exigen 10, se suavizan con un prior de 15 y se limitan entre 0,75 y 1,25. El agregador combina Borda (80 %) y votos de propuestas (20 %).
 - Se generan dos combinaciones de seis números con la misma importancia y un máximo de dos números compartidos. El backtest es cronológico y no usa información futura.
 - No se garantiza capacidad predictiva ni premios.
 
@@ -31,6 +31,8 @@
 - La rama `main` no debe desplegarse automáticamente por cada commit.
 
 ## Verificación más reciente
+
+La mejora 8.3.0 se integró mediante el PR **#88** el 01-01-2027. GitHub Actions **53169067367** completó correctamente `npm run build` y `npm test`. La publicación de GitHub Pages sigue siendo manual y no se ha disparado automáticamente.
 
 El 01-01-2027 se incorporó el resultado oficial del 31-12-2026. La ejecución manual de GitHub Actions **53167206426** terminó correctamente: importación, pruebas, build y despliegue de GitHub Pages. El issue de entrada quedó cerrado con confirmación de publicación.
 
