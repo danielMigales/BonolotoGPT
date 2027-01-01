@@ -1,13 +1,13 @@
 # Historial de trabajo — BonolotoGPT
 
-Última revisión: 10 de diciembre de 2026.
+Última revisión: 1 de enero de 2027.
 
 ## Decisiones vigentes
 - El proyecto se dedica exclusivamente a Bonoloto.
 - Cada apuesta contiene seis números principales distintos entre 1 y 49.
 - Las dos combinaciones se generan, explican y evalúan por separado y tienen la misma importancia.
 - El histórico operativo comienza el 1 de enero de 2026 y conserva la procedencia de los resultados.
-- El Laboratorio IA utiliza un consenso simultáneo de seis métodos con el mismo peso.
+- El Laboratorio IA utiliza el consenso adaptativo walk-forward 8.2.0 de seis métodos; los pesos se calculan con evaluaciones anteriores, no son fijos.
 - Desde el 16 de diciembre de 2026, el propietario ha cancelado las actualizaciones programadas: no crear ni reactivar cron.
 - Los resultados se incorporan manualmente cuando el propietario los facilita.
 - Los resultados manuales introducidos por el propietario se consideran válidos y no deben sobrescribirse.
@@ -63,3 +63,10 @@
 - Validación completada: `npm run build` y `npm test` correctos (27 pruebas Node y 32 Python); GitHub Actions PR run 52174983047 y publicación run 52175121257 terminaron en éxito.
 - Backtest walk-forward de 60 fechas: media 0,8667 aciertos en la primera apuesta y 0,85 en la segunda, frente a 0,7347 esperados por combinación aleatoria. Los intervalos bootstrap incluyen el baseline; por tanto, el resultado es prometedor pero no demuestra una ventaja estadística.
 - Versión 8.2.0 publicada en GitHub Pages con histórico hasta 2026-12-26. No se modificaron datos ni automatizaciones.
+
+
+## 1 de enero de 2027 — Incorporación del sorteo de Nochevieja y publicación
+- Se verificó el resultado del 31-12-2026 en la ficha oficial de SELAE: 02, 05, 08, 16, 24, 33; complementario 17; reintegro 4.
+- Se incorporó mediante el workflow manual existente. El histórico operativo quedó en 365 sorteos, desde 2026-01-01 hasta 2026-12-31.
+- La ejecución GitHub Actions 53167206426 completó correctamente la importación, `npm test`, `npm run build` y la publicación de GitHub Pages.
+- No se modificó el motor 8.2.0 ni se activaron cron, descargas programadas o publicación por push.
