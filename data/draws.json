@@ -3,9 +3,23 @@
   "startDate": "2026-01-01",
   "source": "SELAE",
   "importSource": "https://lotoideas.com/bonoloto-resultados-historicos-de-todos-los-sorteos/",
-  "checkedAt": "2026-12-31T16:13:10.274434+00:00",
-  "latestDate": "2026-12-30",
+  "checkedAt": "2027-01-01T16:38:24.194773+00:00",
+  "latestDate": "2026-12-31",
   "draws": [
+    {
+      "id": "BONO-20261231",
+      "date": "2026-12-31",
+      "numbers": [
+        2,
+        5,
+        8,
+        16,
+        24,
+        33
+      ],
+      "complementario": 17,
+      "reintegro": 4
+    },
     {
       "id": "BONO-20261230",
       "date": "2026-12-30",
