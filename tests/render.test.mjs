@@ -8,9 +8,9 @@ test('El Laboratorio IA presenta dos combinaciones generadas por seis métodos',
  assert.match(html,/id="ai-view"/);
  assert.ok(html.includes('first.map(aiBall)'));assert.ok(html.includes('second.map(aiBall)'));assert.ok(html.includes('Combinación principal'));assert.ok(html.includes('Segunda combinación · alternativa diversificada'));
  assert.ok(html.includes('function renderAi(report)'));
- assert.match(html,/Se necesitan al menos 8 sorteos oficiales/);
+ assert.match(html,/Se necesitan al menos 16 sorteos oficiales/);
  assert.match(html,/id="ai-sync-status" class="ai-sync-status" role="status" hidden/);
- assert.match(html,/<div class="ai-window-fixed"><span>Ventana de análisis<\/span><strong>7 sorteos<\/strong><\/div>/);
+ assert.match(html,/<div class="ai-window-fixed"><span>Ventana de análisis<\/span><strong>15 sorteos<\/strong><\/div>/);
  assert.match(html,/\$\('ai-state'\)\.textContent='Análisis completado';/);
  assert.doesNotMatch(html,/Los patrones históricos no garantizan resultados futuros/);
 });
